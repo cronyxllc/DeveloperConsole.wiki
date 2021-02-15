@@ -237,3 +237,37 @@ public class MyCommand : IConsoleCommand
     }
 }
 ```
+
+To use this approach, you must mark your class with a `CommandAttribute` (which can supply an optional description; see the section on [optional command metadata](#optional-command-metadata)) and implement the members of `IConsoleCommand`, as described below:
+
+Member Name | Syntax | Description
+------------|--------|--------------
+Help | <pre lang="csharp">public string Help { get; }</pre> | An optional piece of metadata that is written the console when the user types `help your-command`. Can be null or empty, in which case no help information is supplied with this command. For more information, see the section on [optional command metadata](#optional-command-metadata).
+Invoke | <pre lang="csharp">public void Invoke (string data);</pre> | A function that parses and processes this command using any input supplied by the user in the `data` argument. `data` contains the raw input (with leading and trailing whitespace removed) occuring after the command name when it was entered. The following examples illustrate the value passed to this command when it is entered for a command whose name is `command`: <ul><li>`$ command foobar` &rarr; `data="foobar"`</li><li>`$ "     command    " foobar` &rarr; `data="foobar"`</li><li><code>$ command&nbsp;&nbsp;&nbsp;&nbsp;foo&nbsp;&nbsp;&nbsp;bar&nbsp;&nbsp;&nbsp;&nbsp;</code> &rarr; <code>data="foo&nbsp;&nbsp;&nbsp;bar"</code></li><li>`$ command 'foo bar'` &rarr; `data="'foo bar'"`</li></ul>
+
+The type marked with `CommandAttribute` must meet the following criteria:
+* The type **must** implement `IConsoleCommand` and its members, as described above.
+* The type **must** contain a parameterless constructor, which may or may not be publicly accessible.
+* The type **must not** contain any unassigned generic type parameters;<br><br><pre lang="csharp">public class MyCommand&lt;T&gt; : IConsoleComand {}</pre> would be invalid.
+* The type **must not** be abstract or an interface.
+
+Additionally, you can inherit from [`MonoBehaviour`](https://docs.unity3d.com/ScriptReference/MonoBehaviour.html) if your command needs to receive Unity messages, such as [`Update()`](https://docs.unity3d.com/ScriptReference/MonoBehaviour.Update.html) or [`Start()`](https://docs.unity3d.com/ScriptReference/MonoBehaviour.Start.html), like so:
+
+```csharp
+using Cronyx.Console.Commands;
+using UnityEngine;
+
+[Command("command-name", Description = "A short, optional description of this command")]
+public class MyCommand : MonoBehaviour, IConsoleCommand
+{
+    public string Help => null;
+    public void Invoke(string data) {}
+
+    public void Update()
+    {
+        // Execute any Update() related code for this command
+    }
+}
+```
+
+In this case, your command will be instantiated as a component and attached to a child `GameObject` of the console using [`AddComponent<T>()`](https://docs.unity3d.com/ScriptReference/GameObject.AddComponent.html) at the same time that the console is initialized, and will persist for the lifetime of the console. Commands implemented in this fashion should not call [`Destroy`](https://docs.unity3d.com/ScriptReference/Object.Destroy.html) or create any other Unity objects.
