@@ -127,7 +127,7 @@ public static void ConsoleCommand()
 
 The command will appear in the list of all commands (see the [built-in `help` command](#help)) and can be invoked by entering `command-name` to the console. Optionally, a short description can be supplied with command by setting the `Description` property of the `CommandAttribute` (see the section on [optional command metadata](#optional-command-metadata)).
 
-The method marked with a `CommandAttribute` must be static, though it may be private or public. This system allows for a great deal of flexibility; for example, it can automatically parse command-line arguments from the user input and pass them to the function, like so:
+The method marked with a `CommandAttribute` must be static, though it may or may not be publicly accessible. This system allows for a great deal of flexibility; for example, it can automatically parse command-line arguments from the user input and pass them to the function, like so:
 
 ```csharp
 using Cronyx.Console.Commands;
@@ -156,7 +156,7 @@ Format:
 
 and the command can be invoked by calling, for example, `$ create-cube (1 2 3) 5`, which will create a cube with a scale of `5` in all directions at the position `(1, 2, 3)`.
 
-By default, a variety of parameter types can be parsed and passed to methods marked with `CommandAtribute`. These include all of C#'s built-in value types, strings, Unity vectors, colors, quaternions, Tuples, Lists, and Dictionaries of these types, and many more. For instance, a command that instantiates multiple cubes at once with different positions and scales might look like this:
+By default, a variety of parameter types can be parsed and passed to methods marked with `CommandAtribute`. These include all of C#'s built-in value types; strings; Unity vectors, colors, quaternions; Tuples, Lists, and Dictionaries of these types; and many more. For instance, a command that instantiates multiple cubes at once with different positions and scales might look like this:
 
 ```csharp
 using Cronyx.Console.Commands;
@@ -217,3 +217,23 @@ Optional Parameters:
 ``` 
 
 #### CommandAttribute applied to IConsoleCommand instances
+
+There are instances in which the above system may not be desirable for your use case. For instance, it does not by itself allow you to store any state with your command, and furthermore, it assumes in advance that your command uses a `getopt`-style syntax like the one above. To overcome these limitations and provide greater extensibility, you can create a class that implements the `IConsoleCommand` interface and annotate it with a `CommandAttribute`. Here is a simple example:
+
+```
+using Cronyx.Console.Commands;
+
+[Command("command-name", Description = "A short, optional description of this command")]
+public class MyCommand : IConsoleCommand
+{
+    // Generate any help text to go along with this command when the user enters "$ help command-name"
+    // Can be null.
+    public string Help => null;
+
+    public void Invoke(string data)
+    {
+	// Parse the input passed with this command stored in data
+	// and/or execute any command-related code
+    }
+}
+```
