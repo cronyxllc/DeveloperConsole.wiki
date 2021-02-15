@@ -28,8 +28,91 @@ As you can see, it is easy to confuse the `create` command with `create cube`, a
 
 For these reasons, the following guidelines are advised when naming your own commands:
 
-* :heavy_check_mark: **DO** use short, one-word command names, such as `help` and `list` that succinctly describe the operation that they perform.
+* :heavy_check_mark: **DO** use short, one-word command names, such as `help` or `cube`, that succinctly describe the operation that they perform.
 * :heavy_check_mark: **DO** use dashes or underscores to separate words in command names, such as in `create-cube` or`draw-ray`, where it is otherwise impossible to use a single word, or when using one word would be less descriptive than using multiple words.
 * :x: **DO NOT** use spaces in command names, as this can be a potential source of confusion and makes invoking the command difficult.
 * :x: **DO NOT** use special characters (such as `λ`, `§`, `"`, etc.) or escape characters (such as `\n` or `\b`) as it may be difficult or impossible to type these on a keyboard.
-* :x: **DO NOT** use command names that are already in use, such as the names of built-in commands like `help` or `list`. This will either cause exceptions at runtime or will result in your command being "hidden."
+* :x: **DO NOT** use command names that are already in use, such as the names of built-in commands like `help` or `cd`. This will either cause exceptions at runtime or will result in your command being "hidden" by the already existing commands.
+
+### Built-in commands
+
+This package comes with several built-in commands to make development easier. Built-in commands are always available and cannot be unregistered programmatically using `DeveloperConsole.UnregisterCommand`. This section describes each command, its syntax, and what it does.
+
+#### help
+`$ help [command]`
+
+Invoke this command with no arguments to retrieve a list of all commands currently registered to the console. Alongside a each command's name is a short description of that command's function if a description has been supplied. For example, calling `help` might print the following readout:
+
+```
+~ $ help
+help             Displays help information about available commands
+cd               Changes the current directory
+ls               List all files and subdirectories in the current directory
+pwd              Prints the current directory
+```
+
+Invoke this command with the name of a registered command to get a more detailed description of that command's function, usage, arguments, etc., if such a description has been supplied. For example, to get information about the `cd` command, enter `help cd` to the console:
+
+```
+~ $ help cd
+cd: Changes the current directory
+
+usage: cd [dir]
+If no directory is provided, navigates to the home directory.
+```
+
+#### cd
+`$ cd [directory]`
+
+Changes the console's current working directory to the supplied `directory` argument. `directory` can either be either a path relative to the current working directory, such as `..\` or an absolute directory, such as `C:\`. If `directory` is not provided, navigates to the console's home directory, represented by a tilde character (`~`). For more information on which path the console uses as its home directory, see the "Home Directory" setting of [the console settings](../Console-Settings).
+
+```
+~ $ pwd
+C:\Users\[USERNAME]\
+cd ..\
+C:\Users $ pwd
+C:\Users
+```
+
+#### ls
+`$ ls [directory]`
+
+Lists all files and subdirectories in the directory whose path is `directory`. `directory` can either be a path relative to the current working directory, such as `..\` or an absolute directory, such as `C:\`. If `directory` is not provided, lists all files and subdirectories in the current working directory. Files and subdirectories are listed in alphabetical order, and subdirectories are colored blue to distinguish them from files.
+
+```
+C:\Users $ ls
+All Users\
+Default\
+Default User\
+desktop.ini
+...
+```
+
+#### pwd
+`$ pwd`
+
+Logs the absolute path of the current working directory to the console.
+
+```
+~ $ pwd
+C:\Users\[USERNAME]
+```
+
+### Optional command metadata
+
+In addition to a name and a function that is called when a command is invoked, each command has a couple of pieces of optional metadata that can be used to document its form and function.
+
+Metadata Name | Metadata Description
+------------- | --------------------
+Description | A short description of the command that is shown in the list of commands when the built-in `help` command is called with no arguments. This should be a short, one-sentence long description that succinctly describes the command.
+Help | A longer help string that is printed to the console when the built-in `help` command is called with the name of this command. Can contain optional documentation of the command, usage information, parameter descriptions, etc. Can be multiple lines long.
+
+### Creating custom commands
+
+It is likely that in your own project, you'll want to extend the console's functionality by creating your own commands. This package was designed to be minimally invasive with respect to implementing console functionality within your codebase—adding a new command can be as easy as marking a method with an attribute! This section will describe some of the available options for creating and registering custom commands to the console.
+
+#### CommandAttribute applied to static methods
+
+
+
+#### CommandAttribute applied to IConsoleCommand instances
