@@ -247,7 +247,7 @@ Invoke | <pre lang="csharp">public void Invoke (string data);</pre> | A function
 
 The type marked with `CommandAttribute` must meet the following criteria:
 * The type **must** implement `IConsoleCommand` and its members, as described above.
-* The type **must** contain a parameterless constructor, which may or may not be publicly accessible.
+* The type **must** contain an implicit or explicit parameterless constructor, which may or may not be publicly accessible.
 * The type **must not** contain any unassigned generic type parameters;<br><br><pre lang="csharp">public class MyCommand&lt;T&gt; : IConsoleComand {}</pre> would be invalid.
 * The type **must not** be abstract or an interface.
 
