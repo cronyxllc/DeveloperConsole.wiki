@@ -329,3 +329,24 @@ void DeveloperConsole.RegisterCommand(string name, Action<string> parseCommand, 
 ```
 
 To dynamically register a delegate or lambda expression for a command that will parse arguments manually, use the above method from the `DeveloperConsole` API. `parseCommand` is an [`Action<string>`](https://docs.microsoft.com/en-us/dotnet/api/system.action-1?view=net-5.0) that will parse the command and execute any additional code in the exact same fashion as the `IConsoleCommand.Invoke(string data)` method described [here](#CommandAttribute-applied-to-IConsoleCommand-instances). `description` and `help` are optional arguments that can be used to supply metadata to the command (see the section on [optional command metadata](#optional-command-metadata)).
+
+### Unregister a command
+
+If for any reason you would like to unregister a command that has been created and registered using any of the above methods, use
+
+```csharp
+void DeveloperConsole.UnregisterCommand(string name);
+```
+
+passing the name of the command to this method. This method will throw an [`InvalidOperationException`](https://docs.microsoft.com/en-us/dotnet/api/system.invalidoperationexception?view=net-5.0) if no registered command exists with the given name, or when trying to unregister a built-in command, such as `help` or `cd`.
+
+### Enumerating registered commands
+
+A collection of all commands currently registered to the console can be obtained using the `Commands` property of the `DeveloperConsole` API. This will return an `IEnumerable<CommandData>` instance. Each `CommandData` contains information about a command, such as its name and metadata, as well as the underlying `IConsoleCommand` that contains its implementation. A summary of the information contained in `CommandData` is given in the table below:
+
+Member Name | Description
+------------|--------------
+`CommandData.Name` | Gets the unique name of this command.
+`CommandData.Essential` | Gets a boolean indicating whether or not this command is essential. Essential (built-in) commands are registered before all other commands and cannot be unregistered using `DeveloperConsole.Unregister(string)` (see the section about [unregistering commands](#Unregister-a-command)).
+`CommandData.Description` | Gets a string containing a short description of this command. Can be null. See the section on [optional command metadata](#optional-command-metadata) for more information.
+`CommandData.Command` | Gets the `IConsoleCommand` object containing the implementation and optional help metadata for this command.
