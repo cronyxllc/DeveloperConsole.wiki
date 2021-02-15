@@ -27,16 +27,16 @@ string[] DeveloperConsole.SplitArgs(string input, (char Beginning, char Ending)[
 string[] DeveloperConsole.SplitArgs(string input) => DeveloperConsole.SplitArgs(input, new[] { ('"', '"'), ('\'', '\'') });
 ```
 
-`SplitArgs` will split a raw input string into an array of command line arguments, as might be typical of a Bash or Windows shell. Arguments are separated from one another by whitespace, and text surrounded by any of several grouping characters are treated as a single argument. Calling `DeveloperConsole.SplitArgs(string, (char Beginning, char Ending)[])` allows the caller to specify an array of grouping characters to be used; if `groupingChars` is null, an empty array is used instead. The `DeveloperConsole.SplitArgs(string)` overload uses the single `'` and double `"` quotes as grouping characters by default.
+`SplitArgs` will split a raw input string into an array of command line arguments, as might be typical of a Bash or Windows shell. Arguments are separated from one another by whitespace, and text surrounded by any of several pairs of grouping symbols are treated as a single argument. Calling `DeveloperConsole.SplitArgs(string, (char Beginning, char Ending)[])` allows the caller to specify an array of pairs of grouping symbols to be used; if `groupingChars` is null, an empty array is used instead. The `DeveloperConsole.SplitArgs(string)` overload uses the single `'` and double `"` quotes as grouping symbols by default.
 
 The following examples show the return value of the `SplitArgs` function for various string inputs, and serve to demonstrate the behavior of the function.
 
 <ul>
-    <li><code>SplitArgs("Foo Bar Baz")</code> &rarr; <code>string[] {"Foo", "Bar", "Baz"}</code><br><br><code>SplitArgs</code></li>
-    <li><code>SplitArgs("'Foo Bar Baz'")</code> &rarr; <code>string[] {"Foo Bar Baz"}</code></li>
-    <li><code>SplitArgs("'Foo Bar' Baz")</code> &rarr; <code>string[] {"Foo Bar", "Baz"}</code></li>
-    <li><code>SplitArgs("'Foo Bar Baz")</code> &rarr; <code>string[] {"Foo Bar Baz"}</code></li>
-    <li><code>SplitArgs("'Foo [Bar Baz]'", new[] {('\'', '\''), ('[', ']')})</code> &rarr; <code>string[] {"Foo [Bar Baz]"}</code> <i>Only the outermost set of grouping characters is used.</i></li>
-    <li><code>SplitArgs("Foo'Bar'")</code> &rarr; <code>string[] {"FooBar"}</code></li>
-    <li><code>SplitArgs("'Foo\\'Bar'")</code> &rarr; <code>string[] {"Foo'Bar"}</code> <i>Grouping characters can be escaped using backslash</i></li>
+    <li><i>Arguments are separated by whitespace</i><br><code>SplitArgs("Foo Bar Baz")</code> &rarr; <code>string[] {"Foo", "Bar", "Baz"}</code></li>
+    <li><i>Text surrounded by grouping symbols is treated as a single argument</i><br><code>SplitArgs("'Foo Bar Baz'")</code> &rarr; <code>string[] {"Foo Bar Baz"}</code></li>
+    <li><i>Arguments, whether surrounded by grouping symbols or not, must be separated by whitespace to be considered distinct.</i><br><code>SplitArgs("'Foo Bar' Baz")</code> &rarr; <code>string[] {"Foo Bar", "Baz"}</code></li>
+    <li><i>Grouping characters that are unclosed will include up to the end-of-line as part of their argument.</i><br><code>SplitArgs("'Foo Bar Baz")</code> &rarr; <code>string[] {"Foo Bar Baz"}</code></li>
+    <li><i>Only the outermost set of grouping characters is considered when splitting arguments.</i><br><code>SplitArgs("'Foo [Bar Baz]'", new[] {('\'', '\''), ('[', ']')})</code> &rarr; <code>string[] {"Foo [Bar Baz]"}</code></li>
+    <li><i>Arguments not separated by whitespace, even if surrounded by grouping symbols, are combined together.</i><br><code>SplitArgs("Foo'Bar'")</code> &rarr; <code>string[] {"FooBar"}</code></li>
+    <li><i>Grouping symbols can be escaped using a backslash symbol</i><br><code>SplitArgs("'Foo\\'Bar'")</code> &rarr; <code>string[] {"Foo'Bar"}</code></li>
 </ul>
