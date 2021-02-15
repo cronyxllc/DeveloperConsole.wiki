@@ -113,6 +113,107 @@ It is likely that in your own project, you'll want to extend the console's funct
 
 #### CommandAttribute applied to static methods
 
+By far the easiest way to create and register a command is to annotate a static method with a `CommandAttribute`, like so:
 
+```csharp
+using Cronyx.Console.Commands;
+
+[Command("command-name", Description = "A short, optional description of this command")]
+public static void ConsoleCommand()
+{
+    // Console command implementation
+}
+```
+
+The command will appear in the list of all commands (see the [built-in `help` command](#help)) and can be invoked by entering `command-name` to the console. Optionally, a short description can be supplied with command by setting the `Description` property of the `CommandAttribute` (see the section on [optional command metadata](#optional-command-metadata)).
+
+The method marked with a `CommandAttribute` must be static, though it may be private or public. This system allows for a great deal of flexibility; for example, it can automatically parse command-line arguments from the user input and pass them to the function, like so:
+
+```csharp
+using Cronyx.Console.Commands;
+using UnityEngine;
+
+[Command("create-cube", Description = "Creates a cube at the given position with the given scale")]
+public static void CreateCube(Vector3 position, float scale)
+{
+    var cube = GameObject.CreatePrimitive(PrimitiveType.Cube);
+    cube.transform.position = position;
+    cube.transform.localScale = scale * Vector3.one;
+}
+```
+
+Typing `help create-cube` will show the automatically generated usage information and the type/format of each of the parameters:
+
+```
+$ help create-cube
+create-cube: Creates a cube at the given position with the given scale
+
+usage: create-cube position scale
+Format:
+    position        Vector3        (x y z)
+    scale           float
+```
+
+and the command can be invoked by calling, for example, `$ create-cube (1 2 3) 5`, which will create a cube with a scale of `5` in all directions at the position `(1, 2, 3)`.
+
+By default, a variety of parameter types can be parsed and passed to methods marked with `CommandAtribute`. These include all of C#'s built-in value types, strings, Unity vectors, colors, quaternions, Tuples, Lists, and Dictionaries of these types, and many more. For instance, a command that instantiates multiple cubes at once with different positions and scales might look like this:
+
+```csharp
+using Cronyx.Console.Commands;
+using UnityEngine;
+
+[Command("create-cubes", Description = "Creates cubes at the given positions and with the given scales")]
+public static void CreateCubes((Vector3 position, float scale)[] positionAndScales)
+{
+    foreach (var tuple in positionAndScales)
+    {
+        var cube = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        cube.transform.position = tuple.position;
+        cube.transform.localScale = tuple.scale * Vector3.one;
+    }
+}
+```
+
+To create three different cubes, all with different positions and scales, one could enter `$ create-cubes [((0 0 0) 0.5), ((1 2 -3) 1), ((-5 10 6) 2)]` to the console.
+
+Finally, each method parameter can be annotated with `PositionalAttribute` or `SwitchAttribute` to create optional and switch parameters, and to provide detailed metadata about each parameter type. This each console command to be highly configurable in a manner similar to GNU's `getopt` function. The following sample showcases some of these features:
+
+```csharp
+using Cronyx.Console.Commands;
+using UnityEngine;
+
+[Command("showcase", Description = "Showcases the flexibility of the command parser.")]
+public static void CustomCommand(
+    [Positional(Description = "The first positional parameter", Meta = "FOO")] Vector3 posOne,
+    [Positional(Description = "The second positional parameter", Max = 4, Meta = "BAR", Optional = true)] IEnumerable<string> posTwo,
+    [Switch('a', LongName = "flag", Description = "A flag parameter")] bool flag,
+    [Switch('b', LongName = "switch", Description = "A switch parameter", Meta = "STR")] string @switch
+    )
+{
+    // Command implementation
+}
+```
+
+which generates the following usage and help text:
+
+```
+$ help showcase
+showcase: Showcases the flexibility of the command parser
+
+usage: showcase FOO [BAR] [-a] [-b STR]
+Format:
+    FOO            Vector3                (x y z)
+    BAR            IEnumerable<string>    [foo bar ...]
+    STR            string                 
+
+Mandatory Parameters:
+    FOO            The first positional parameter
+
+Optional Parameters:
+    BAR            The second positional parameter
+                   Can have at most 4 elements
+    -a, --flag     A flag parameter
+    -b, --switch   A switch parameter
+``` 
 
 #### CommandAttribute applied to IConsoleCommand instances
