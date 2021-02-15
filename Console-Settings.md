@@ -29,4 +29,4 @@ Settings that are purely visual and do not affect the functionality or behavior 
 
 Setting Name | API Name | Description | Default Value
 ------------ | ----- | ------------- | ---------------
-Font | `ConsoleSettings.ConsoleFont` | Specifies the TextMeshPro Font Asset that will be used by to render text in the console. Ideally, this should be a monospaced font, such as Courier. | `CourierPrime` 
+Font | `ConsoleSettings.ConsoleFont` | Specifies the TextMeshPro Font Asset that will be used by to render text to the console. Ideally, this should be a monospaced font, such as Courier. | `CourierPrime` 
