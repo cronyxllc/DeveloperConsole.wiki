@@ -220,7 +220,7 @@ Optional Parameters:
 
 There are instances in which the above system may not be desirable for your use case. For instance, it does not by itself allow you to store any state with your command, and furthermore, it assumes in advance that your command uses a `getopt`-style syntax like the one above. To overcome these limitations and provide greater extensibility, you can create a class that implements the `IConsoleCommand` interface and annotate it with a `CommandAttribute`. Here is a simple example:
 
-```
+```csharp
 using Cronyx.Console.Commands;
 
 [Command("command-name", Description = "A short, optional description of this command")]
