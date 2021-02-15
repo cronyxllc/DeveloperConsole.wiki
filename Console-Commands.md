@@ -271,3 +271,61 @@ public class MyCommand : MonoBehaviour, IConsoleCommand
 ```
 
 In this case, your command will be instantiated as a component and attached to a child `GameObject` of the console using [`AddComponent<T>()`](https://docs.unity3d.com/ScriptReference/GameObject.AddComponent.html) at the same time that the console is initialized, and will persist for the lifetime of the console. Commands implemented in this fashion should not call [`Destroy`](https://docs.unity3d.com/ScriptReference/Object.Destroy.html) or create any other Unity objects.
+
+#### Dynamically register a command that parses arguments automatically
+
+The above design patterns should cover most, if not all, of your project's console-related needs. However, they do not allow that you to register console commands dynamically at runtime; rather, they force you to mark methods or types statically with the `CommandAttribute`. To overcome this limitation, this package exposes several methods in the `DeveloperConsole` API that allow you to create and register console commands dynamically.
+
+```csharp
+void DeveloperConsole.RegisterCommand(string name, Delegate command, string description = null
+```
+
+This method allows you to register an arbitrary [`Delegate`](https://docs.microsoft.com/en-us/dotnet/api/system.delegate?view=net-5.0) for which the console will automatically parse parameters and generate help information. This method functions identically to the system described in the section [CommandAttribute applied to static methods](#CommandAttribute-applied-to-static-methods), but allows you to register instance commands as well as static commands and to do so dynamically. To use it, pass a function delegate with a command name and optional description, like so:
+
+```csharp
+using Cronyx.Console;
+using Cronyx.Console.Commands;
+
+public static void MyCommand (
+    Vector3 paramOne,
+    [Positional(Optional = true)] string paramTwo
+    )
+{
+    // Implement command here
+}
+
+DeveloperConsole.RegisterCommand("my-command", MyCommand, "A short description of this command");
+```
+
+Additionally, generic overloads for this command are provided to quickly register lambda expressions to the console:
+
+```csharp
+void DeveloperConsole.RegisterCommand(string name, Action command, string description=null);
+void DeveloperConsole.RegisterCommand<T0>(string name, Action<T0> command, string description=null);
+void DeveloperConsole.RegisterCommand<T0, T1>(string name, Action<T0, T1> command, string description=null);
+
+// ...
+```
+
+and can be used like so:
+
+```csharp
+using Cronyx.Console;
+using Cronyx.Console.Commands;
+
+DeveloperConsole.RegisterCommand ("my-command", (Vector3 vec, string param) => {
+        // Do something
+    }, "A short description of this command");
+```
+
+which will register a command that automatically parses a `Vector3` and a `string` as required arguments.
+
+Take note when dynamically registering a command, as if you attempt to register a command with a name that is already taken, an [`InvalidOperationException`](https://docs.microsoft.com/en-us/dotnet/api/system.invalidoperationexception?view=net-5.0) will be thrown. If this is a possibility, take care to check if a command with that name already exists by calling `DeveloperConsole.CommandExits(string name)` before registering your command.
+
+#### Dynamically register a command that parses arguments manually
+
+```csharp
+void DeveloperConsole.RegisterCommand(string name, Action<string> parseCommand, string description = null, string help = null)
+```
+
+To dynamically register a delegate or lambda expression for a command that will parse arguments manually, use the above method from the `DeveloperConsole` API. `parseCommand` is an [`Action<string>`](https://docs.microsoft.com/en-us/dotnet/api/system.action-1?view=net-5.0) that will parse the command and execute any additional code in the exact same fashion as the `IConsoleCommand.Invoke(string data)` method described [here](#CommandAttribute-applied-to-IConsoleCommand-instances). `description` and `help` are optional arguments that can be used to supply metadata to the command (see the section on [optional command metadata](#optional-command-metadata)).
