@@ -4,9 +4,7 @@ This package offers a variety of settings for you to customize and configure the
 
 This page serves as an overview of all of the console's settings and what each setting does. Additionally, you can hover over any field in the settings window to get a brief description of that setting.
 
-### Settings
-
-#### General Settings
+### General Settings
 
 Settings that are non-visual and affect the functionality or behavior of the developer console.
 
@@ -23,10 +21,17 @@ Pause Game | `ConsoleSettings.PauseOnOpen` | Determines whether or not the game 
 Home Directory | `ConsoleSettings.HomeDirectoryMode` | Determines the path to the console's home directory. Set to: <ul><li>`Persistent Data Path` to use [`Application.persitentDataPath`](https://docs.unity3d.com/ScriptReference/Application-persistentDataPath.html) as the home directory. Recommended for maximum cross-platform compatibility.</li><li>`Streaming Assets Path` to use [`Application.streamingAssetsPath`](https://docs.unity3d.com/ScriptReference/Application-streamingAssetsPath.html) as the home directory.</li><li>`Data Path` to use [`Application.dataPath`](https://docs.unity3d.com/ScriptReference/Application-dataPath.html) as the home directory. Not recommended for mobile builds.</li><li>`System Home` to use the system home directory. This folder corresponds the value returned by <code><a href="https://docs.microsoft.com/en-us/dotnet/api/system.environment.getfolderpath?view=net-5.0">Environment.GetFolderPath</a> (<a href="https://docs.microsoft.com/en-us/dotnet/api/system.environment.specialfolder?view=net-5.0">Environment.SpecialFolder</a>.UserProfile)</code></li><li>`Documents` to use the system documents directory. This folder corresponds the value returned by <code><a href="https://docs.microsoft.com/en-us/dotnet/api/system.environment.getfolderpath?view=net-5.0">Environment.GetFolderPath</a> (<a href="https://docs.microsoft.com/en-us/dotnet/api/system.environment.specialfolder?view=net-5.0">Environment.SpecialFolder</a>.Personal)</code></li><li>`Custom` to specify a custom directory as the home directory, as explained below.</li></ul> | `Persistent Data Path`
 Home Directory Path | `ConsoleSettings.CustomHomeDirectory` | If Home Directory is set to `Custom`, this setting will become visible in the console settings window. Specifies the custom console home directory. Clicking on the folder icon on the right side of this setting allows you to browse for a desired folder. Additionally, environment variables such as `%HOMEPATH%` will be escaped from this string before it is used by the console. | [`Application.persitentDataPath`](https://docs.unity3d.com/ScriptReference/Application-persistentDataPath.html)
 
-#### Visual Settings
+### Visual Settings
 
 Settings that are purely visual and do not affect the functionality or behavior of the developer console.
 
 Setting Name | API Name | Description | Default Value
 ------------ | ----- | ------------- | ---------------
-Font | `ConsoleSettings.ConsoleFont` | Specifies the TextMeshPro Font Asset that will be used by to render text to the console. Ideally, this should be a monospaced font, such as Courier. | `CourierPrime` ![Courier Prime Font](docs/images/CourierPrime.PNG)
+Font | `ConsoleSettings.ConsoleFont` | The TextMeshPro Font Asset that will be used by to render text to the console. Ideally, this should be a monospaced font, such as Courier. | [`CourierPrime`](https://fonts.google.com/specimen/Courier+Prime?preview.text_type=custom) <img src="https://github.com/cronyxllc/DeveloperConsole/blob/main/docs/images/CourierPrime.PNG" width=300px/>
+Font Size | `ConsoleSettings.ConsoleFontSize` | The size of the font (in TextMeshPro point units) used to render text to the console. | `15`
+Overlay Alpha | `ConsoleSettings.ConsoleOverlayAlpha` | Specifies the alpha (transparency) of the console overlay upon which all console content is rendered. Value must be betweeen 0 and 1, with 0 representing a completely transparent overlay and 1 representing an opaque black overlay. | `0.3`
+Font Color | `ConsoleSettings.ConsoleFontColor` | The color that is used to render any non-error, non-warning text in the console. Note that this can be overriden by using rich-text tags such as `<color/>`. | ![](https://placehold.it/17/ffffff/000000?text=+) `#ffffff`
+Warning Color | `ConsoleSettings.ConsoleFontWarningColor` | The color that is used to render warning text to the console. Note that this can be overriden by using rich-text tags such as `<color/>`. | ![](https://placehold.it/17/deac49/000000?text=+) `#deac49`
+Error Color | `ConsoleSettings.ConsoleFontWarningColor` | The color that is used to render error text to the console. Note that this can be overriden by using rich-text tags such as `<color/>`. | ![](https://placehold.it/17/cc5254/000000?text=+) `#cc5254`
+Path Color | `ConsoleSettings.ConsoleFontWarningColor` | The color that is used to render the console's current working directory. | ![](https://placehold.it/17/abcdad/000000?text=+) `#abcdad`
+Prefix Character | `ConsoleSettings.ConsolePrefixChar` | The character that is used to prefix console input. | `$`
