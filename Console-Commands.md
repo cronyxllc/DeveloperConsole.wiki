@@ -30,6 +30,6 @@ For these reasons, the following guidelines are advised when naming your own com
 
 * :heavy_check_mark: **DO** use short, one-word command names, such as `help` and `list` that succinctly describe the operation that they perform.
 * :heavy_check_mark: **DO** use dashes or underscores to separate words in command names, such as in `create-cube` or`draw-ray`, where it is otherwise impossible to use a single word, or when using one word would be less descriptive than using multiple words.
-* :x: **DO NOT** use spaces in command names, as is a potential source of confusion and makes invoking the command difficult.
+* :x: **DO NOT** use spaces in command names, as this can be a potential source of confusion and makes invoking the command difficult.
 * :x: **DO NOT** use special characters (such as `λ`, `§`, `"`, etc.) or escape characters (such as `\n` or `\b`) as it may be difficult or impossible to type these on a keyboard.
 * :x: **DO NOT** use command names that are already in use, such as the names of built-in commands like `help` or `list`. This will either cause exceptions at runtime or will result in your command being "hidden."
