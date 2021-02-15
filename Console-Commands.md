@@ -274,7 +274,7 @@ In this case, your command will be instantiated as a component and attached to a
 
 #### Dynamically register a command that parses arguments automatically
 
-The above design patterns should cover most, if not all, of your project's console-related needs. However, they do not allow that you to register console commands dynamically at runtime; rather, they force you to mark methods or types statically with the `CommandAttribute`. To overcome this limitation, this package exposes several methods in the `DeveloperConsole` API that allow you to create and register console commands dynamically.
+The above design patterns should cover most, if not all, of your project's console-related needs. However, they do not allow you to register console commands dynamically at runtime; rather, they force you to mark methods or types statically with the `CommandAttribute`. To overcome this limitation, this package exposes several methods in the `DeveloperConsole` API that allow you to create and register console commands dynamically.
 
 ```csharp
 void DeveloperConsole.RegisterCommand(string name, Delegate command, string description = null
