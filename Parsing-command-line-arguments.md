@@ -64,6 +64,13 @@ IReadonlyList&lt;int&gt; splitPositions = DeveloperConsole.SplitPositions;
 //
 </pre>
 
-#### Techniques for manual parser
+#### Techniques for manual parsing
 
 If you plan to parse command line arguments manually, the world is your oyster. Feel free to use the above `SplitArgs` function, or implement whatever kind of parser, syntax, or grammar that fits your particular needs. Additionally, you may consider using an exist command line parsing library, such as the popular [Command Line Parser for C#](https://github.com/commandlineparser/commandline).
+
+### Parsing arguments automatically
+
+Command line arguments can be parsed automatically using an easy-to-use, `getopt`-style syntax. To utilize automatic parsing, either:
+
+* Mark a static method with a `CommandAttribute`
+* Register a method delegate or anonymous lambda expression to the console using `DeveloperConsole.RegisterCommand` as describes [in this article](../Console-Commands#dynamically-register-a-command-that-parses-arguments-automatically).
