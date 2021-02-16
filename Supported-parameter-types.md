@@ -2,7 +2,7 @@
 
 This package supports a rich variety of built-in parameter types that are documented in the tables below. Please refer back to these tables for information about parameter types, their format, and any notes. Examples of valid inputs for each parameter are marked with a ✔️, and examples of invalid input are marked with an :x:. To add parsers for custom parameter types to the parser, see the section on extending supported parameter types.
 
-<sup>[1]</sup>&nbsp; — Indicates that parenthesis and brackets may be used interchangeably, and that values may be optionally separated by commas. Duplicate and leading/trailing commas are not allowed.
+<sup>[1]</sup>&nbsp; — Indicates that parentheses and brackets may be used interchangeably, and that values may be optionally separated by commas. Duplicate and leading/trailing commas are not allowed.
 
 <sup>[2]</sup>&nbsp; — All generic type parameters, such as `T`, must be assigned, and a parser for each generic type must exist. Nested types, such as `IEnumerable<IEnumerable<int>>` are allowed.
 
