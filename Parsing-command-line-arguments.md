@@ -40,3 +40,30 @@ The following examples show the return value of the `SplitArgs` function for var
     <li><i>Arguments not separated by whitespace, even if surrounded by grouping symbols, are combined together.</i><br><code>SplitArgs("Foo'Bar'")</code> &rarr; <code>string[] {"FooBar"}</code></li>
     <li><i>Grouping symbols can be escaped using a backslash symbol</i><br><code>SplitArgs("'Foo\\'Bar'")</code> &rarr; <code>string[] {"Foo'Bar"}</code></li>
 </ul>
+
+After calling `SplitArgs`, the indices along the original string where arguments were split can be obtained by iterating through `DeveloperConsole.SplitPositions`:
+
+```csharp
+IReadonlyList<int> DeveloperConsole.SplitPositions { get; }
+```
+After splitting a string with `SplitArgs`, `SplitPositions` will contain a list of integers whose length is equal to the length of the array returned by `SplitArgs`. The first integer in `SplitPositions` represents to the index along the original input string immediately after the first argument. The second integer in `SplitPositions` corresponds to the index immediately after the second argument, and so on. This means that the last element of `SplitPositions` will be equal to the length of the original input string. Refer to the following for an example of the value of `SplitPositions` after calling `SplitArgs`.
+
+<pre lang="csharp">
+string[] args = DeveloperConsole.SplitArgs("foo bar 'baz qux' 'quuz \\' qux'");
+
+// args = {"foo", "bar", "baz qux", "quuz ' qux"};
+
+IReadonlyList&lt;int&gt; splitPositions = DeveloperConsole.SplitPositions;
+
+// splitPositions = { 3, 7, 17, 31 }
+//
+// foo bar 'baz qux' 'quuz \' qux'
+//    ^   ^         ^             ^
+//    |   |         |             |
+//    3   7         17            31
+//
+</pre>
+
+#### Techniques for manual parser
+
+If you plan to parse command line arguments manually, the world is your oyster. Feel free to use the above `SplitArgs` function, or implement whatever kind of parser, syntax, or grammar that fits your particular needs. Additionally, you may consider using an exist command line parsing library, such as the popular [Command Line Parser for C#](https://github.com/commandlineparser/commandline).
