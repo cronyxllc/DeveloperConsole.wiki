@@ -1,6 +1,6 @@
 ## Overview
 
-While the DeveloperConsole is not a parsing library, per se, it does provide some rudimentary tools to allow you to parse command line arguments without any external dependencies. When you parse arguments with this package, you will typically be doing one of two things: either you will be parsing the arguments manually using string manipulation, or you will be using the built-in parser which parses (annotated) method parameters using a `getopt` style syntax. The former is usually more difficult to implement than the latter, but allows for more complex and customizable command line syntaxes. This page will serve as a starting point, discussion, and documentation of both methods.
+While the DeveloperConsole is not a command line parsing library, per se, it does provide some rudimentary tools to allow you to parse command line arguments without the need for any external tools. When you parse arguments with this package, you will typically be doing one of two things: either you will be parsing the arguments manually using string manipulation, or you will be using the built-in parser which parses (annotated) method parameters using a `getopt` style syntax. The former is usually more difficult to implement than the latter, but allows for more complex and customizable command line syntaxes. This page will serve as a starting point, discussion, and documentation of both methods.
 
 ## Parsing arguments manually
 
@@ -132,4 +132,216 @@ The following example showcases a command with three positional arguments: a `Ve
 using Cronyx.Console.Commands;
 using UnityEngine;
 
+[Command("test")]
+public static void MyCommand(Vector3 v, string s, float f) {
+    // Command implementation goes here...
+}
+```
+
+Requesting help information about this command prints the following:
+
+```
+$ help test
+usage: test v s f
+Format:
+    v        Vector3        (x y z)
+    s        string
+    f        float
+```
+
+Notice that the order of the parameters in the help text matches the order of parameters in the original method. You could call this method like so:
+
+```
+$ test (1 2 3) "foo bar" 5.0
+```
+
+#### Optional positional parameters
+
+Positional parameters are required by default, but can be marked as optional. To make a positional parameter optional, apply a `PositionalAttribute` to it while setting its `Optional` property to `true`. Consider this modified version of the example above:
+
+```csharp
+using Cronyx.Console.Commands;
+using Cronyx.Console.Parsing;
+using UnityEngine;
+
+[Command("test")]
+public static void MyCommand(
+    Vector3 v,
+    [Positional(Optional = true)] string s,
+    [Positional(Optional = true)] float f)
+{
+    DeveloperConsole.Log($"v: {v}");
+    DeveloperConsole.Log($"s: {s}");
+    DeveloperConsole.Log($"f: {f}");
+}
+```
+
+Notice how the `s` and `f` parameters have been made optional using a `PositionalAttribute`. Querying the help information for this method prints the following output to the console:
+
+```
+$ help test
+usage: test v [s [f]]
+Format:
+    v        Vector3        (x y z)
+    s        string
+    f        float
+```
+
+The `s` and `f` parameters are now surrounded by brackets to indicate that they are optional. Passing the `v` parameter by itself will set the `s` and `f` parameters to their default value (in this case, the value returned by `default(string)` and `default(float)`. See the [C# docs](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/operators/default) for more info on the return value of `default(T)`). Passing the `s` parameter, but not the `f` parameter, will set the `f` parameter to its default value. Consider the following outputs of this command for the following inputs:
+
+```
+$ test (1,2,3)
+v: (1.0, 2.0, 3.0)
+s:
+f: 0
+
+$ test (1,2,3) "hello world"
+v: (1.0, 2.0, 3.0)
+s: "hello world"
+f: 0
+
+$ test (1,2,3) "hello world" 5.0
+v: (1.0, 2.0, 3.0)
+s: "hello world"
+f: 5
+```
+
+Note that in order to pass the final optional positional parameter (in this case, `f`), all the other optional positional parameters before it must be passed as well (in this case, `s`).
+
+### Switch Parameters
+
+Switch parameters are parameters that are not designated by their position, but instead by a short identifier that starts with dashes, such as `-f` or `--foo`. This identifier precedes the argument that the parameter parses. For instance, a switch for a `Vector3` parameter might look like this: `-v (1 2 3)`. A switch parameter may be identified either by a required one-letter short name, such as `-f` or `-g`, or an optional long name, such as `--foo` or `--my-parameter`. Short names are always preceded by a single dash, while long names are always preceded by two consecutive dashes. 
+
+To mark a parameter as a switch, prefix it with a `SwitchAttribute` and supply a short name for the parameter, like in the following example:
+
+```csharp
+using Cronyx.Console.Commands;
+using Cronyx.Console.Parsing;
+
+[Command("test")]
+public static void MyCommand(
+    [Switch('s')] string s)
+{
+    DeveloperConsole.Log($"s: {s}");
+}
+```
+
+Now, the `s` argument may be optionally passed to this method using the `-s` switch:
+
+```
+$ test
+s:
+
+$ test -s "Hello World!"
+s: Hello World!
+```
+
+In standard `getopt` style, the argument for a switch parameter may directly follow its short name, sans whitespace:
+
+```
+$ test -s"Hello World!"
+s: Hello World!
+```
+
+#### Supplying a long name
+
+The above example may be modified so that this switch can accept either a short name, `-s`, or a long name, `--string`, by setting the `SwitchAttribute.LongName` property:
+
+```csharp
+using Cronyx.Console.Commands;
+using Cronyx.Console.Parsing;
+
+[Command("test")]
+public static void MyCommand(
+    [Switch('s', LongName = "string")] string s)
+{
+    DeveloperConsole.Log($"s: {s}");
+}
+```
+
+Now the `s` parameter may be passed to this command using either the `-s` (short name) or `--string` (long name) identifier:
+
+```
+$ test -s "Hello World!"
+s: Hello World!
+
+$ test --string "Hello World!"
+s: Hello World!
+```
+
+Following in the footsteps of GNU's `getopt` extensions, a parameter's argument and long name may be separated by an `=` symbol:
+
+```
+$ test --string="Hello World!"
+s: Hello World!
+```
+
+Long names may include whitespace, but please note that any leading or trailing whitespace in long names will be ignored, and that whitespace *within* a long name will be replaced with dashes (`-`). Two or more whitespace characters appearing consecutively in a long name will be replaced with one dash, not multiple. Consider the following example:
+
+```csharp
+using Cronyx.Console.Commands;
+using Cronyx.Console.Parsing;
+
+[Command("test")]
+public static void MyCommand(
+    [Switch('s', LongName = "   long   name   ")] string s)
+{
+    DeveloperConsole.Log($"s: {s}");
+}
+```
+
+The switch parameter used in this command would be referenced using `--long-name`, NOT <code>--&nbsp;&nbsp;&nbsp;long&nbsp;&nbsp;&nbsp;name&nbsp;&nbsp;&nbsp;</code>, <code>--long&nbsp;&nbsp;&nbsp;name</code>, or any other such variation:
+
+```
+$ test --long-name "Hello World!"
+s: Hello World!
+
+$ test --long   name "Hello World!"
+usage: test [-s s]
+Try 'help test' for more information.
+```
+
+#### Required switch parameters  
+
+By default, switch parameters are optional. If they are not passed with the command, the default value for that parameter will be used instead. For a value type `T`, this corresponds to `default(T)`; for reference types, this is null. To change this behavior and make a switch parameter mandatory, set the `SwitchAttribute.Required` property to `true`, as shown in the following example:
+
+```csharp
+using Cronyx.Console.Commands;
+using Cronyx.Console.Parsing;
+
+[Command("test")]
+public static void MyCommand(
+    [Switch('s', Required = true)] string s)
+{
+    DeveloperConsole.Log("All good!");
+}
+```
+
+Marking this parameter as required will disallow the command from being invoked if that parameter is not explicitly present:
+
+```
+$ test -s "Hello World!"
+All good!
+
+$ test
+usage: test -s s
+Try `help test` for more information.
+```
+
+### Flag Parameters
+
+Flag parameters are special kinds of switch parameters that represent a boolean value and do not have an argument. These parameters are `true` if their flag is present, and `false` otherwise. A `bool` parameter marked with a `SwitchAttribute` will be treated as a flag parameter by default. Consider the following example:
+
+```csharp
+using Cronyx.Console.Commands;
+using Cronyx.Console.Parsing;
+
+[Command("test")]
+public static void MyCommand(
+    [Switch('a')] bool flagOne,
+    [Switch('b')] bool flagTwo)
+{
+    DeveloperConsole.Log($"flagOne: {flagOne}");
+    DeveloperConsole.Log($"flagTwo: {flagTwo}");
+}
 ```
