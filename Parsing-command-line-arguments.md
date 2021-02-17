@@ -330,7 +330,7 @@ Try `help test` for more information.
 
 ### Flag Parameters
 
-Flag parameters are special kinds of switch parameters that represent a boolean value and do not have an argument. These parameters are `true` if their flag is present, and `false` otherwise. A `bool` parameter marked with a `SwitchAttribute` will be treated as a flag parameter by default. Consider the following example:
+Flag parameters are special kinds of switch parameters that represent boolean values. Flag parameters do not have arguments; rather, these parameters are `true` if their flag is present, and `false` otherwise. A `bool` parameter marked with a `SwitchAttribute` will be treated as a flag parameter by default. Consider the following example:
 
 ```csharp
 using Cronyx.Console.Commands;
