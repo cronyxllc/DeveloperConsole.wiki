@@ -345,3 +345,59 @@ public static void MyCommand(
     DeveloperConsole.Log($"flagTwo: {flagTwo}");
 }
 ```
+
+This command would produce the following outputs for the following inputs:
+
+```
+$ test
+flagOne: False
+flagTwo: False
+
+$ test -a
+flagOne: True
+flagTwo: False
+
+$ test -b
+flagOne: False
+flagTwo: True
+
+$ test -a -b
+flagOne: True
+flagTwo: True
+```
+
+Notice that when a flag is present, its corresponding value is set to `true`; when it is absent, its value is set to `false`. Following `getopt` style, flag parameters can be concatenated together under one dash like so:
+
+```
+$ test -ab
+flagOne: True
+flagTwo: True
+```
+
+However, flag parameters may not be concatenated together with switches, as shown in the following example:
+
+```csharp
+using Cronyx.Console.Commands;
+using Cronyx.Console.Parsing;
+
+[Command("test")]
+public static void MyCommand(
+    [Switch('a')] bool flagOne,
+    [Switch('b')] bool flagTwo,
+    [Switch('c')] string s)
+{
+    DeveloperConsole.Log($"s: {s}");
+}
+```
+
+```
+$ test -a -b -c "Hello World!"
+s: Hello World!
+
+$ test -ab -c "Hello World!"
+s: Hello World!
+
+$ test -abc "Hello World!"
+usage: test [-a] [-b] [-c s]
+Try `help test` for more information.
+```
