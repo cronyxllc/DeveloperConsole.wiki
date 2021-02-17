@@ -522,7 +522,7 @@ By default, optional parameters that are not specified will be to set to the val
 <ul>
 <li>
 <h4>An instance of <code>T</code></h4>
-<p><code>Default</code> can be set to a compile-time constant containing an instance of type <code>T</code>. For instance, if <code>T</code> is a <code>float</code>, <code>Default</code> could be set to <code>5.5</code> or <code>-20</code>. If <code>T</code> is a <code>string</code>, <code>Default</code> could be set to <code>"foo"</code> or <code>"bar"</code>, and so on. For example, here's a method with one optional positional parameter whose type is <code>int</code> and whose default value is set to <code>17</code>:</p>
+<p><code>Default</code> can be set to a compile-time constant containing an instance of type <code>T</code>. For instance, if <code>T</code> is a <code>float</code>, <code>Default</code> could be set to <code>5.5f</code> or <code>-20f</code>. If <code>T</code> is a <code>string</code>, <code>Default</code> could be set to <code>"foo"</code> or <code>"bar"</code>, and so on. For example, here's a method with one optional positional parameter whose type is <code>int</code> and whose default value is set to <code>17</code>:</p>
 <pre lang="csharp">
 using Cronyx.Console.Commands;
 using Cronyx.Console.Parsing;
