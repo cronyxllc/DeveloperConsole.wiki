@@ -325,7 +325,7 @@ All good!
 
 $ test
 usage: test -s s
-Try `help test` for more information.
+Try 'help test' for more information.
 ```
 
 ### Flag Parameters
@@ -399,5 +399,115 @@ s: Hello World!
 
 $ test -abc "Hello World!"
 usage: test [-a] [-b] [-c s]
-Try `help test` for more information.
+Try 'help test' for more information.
+```
+
+A flag parameter always denotes a `bool` value. As such, marking them as `Required` or giving them a default value will have no effect on their usage.
+
+#### Treating `bool` as a switch parameter
+
+If you would like to treat a `bool` value as a switch parameter rather than a flag parameter (as it is by default), set the `SwitchAttribute.Flag` property to `false`, as shown in the following example:
+
+```csharp
+using Cronyx.Console.Commands;
+using Cronyx.Console.Parsing;
+
+[Command("test")]
+public static void MyCommand(
+    [Switch('b', Flag = false)] bool notAFlag)
+{
+    DeveloperConsole.Log($"notAFlag: {notAFlag}");
+}
+```
+
+The `notAFlag` parameter may now be passed as an ordinary switch parameter that accepts a `bool` argument:
+
+```
+$ test -b true
+notAFlag: True
+
+$ test -b f
+notAFlag: False
+
+$ test
+notAFlag: False
+
+$ test -b
+usage: test [-b notAFlag]
+Try 'help test' for more information.
+```
+
+### Order of Parameters
+
+When entered at the command line, switch and flag parameters may be passed in any order, and may go either before, in-between, or after any positional parameters. Additionally, switch and flag parameters may be intermixed among positional parameters in the method signature used to generate a command. For example, the following two methods, while differing in the order of their parameters, produce exactly the same command:
+
+```csharp
+using Cronyx.Console.Commands;
+using Cronyx.Console.Parsing;
+
+[Command("test")]
+public static void VersionA (
+    string positionalOne,
+    string positionalTwo,
+    [Switch('a')] string @switch,
+    [Switch('b')] bool flag)
+{
+    DeveloperConsole.Log($"positionalOne: {positionalOne}");
+    DeveloperConsole.Log($"positionalTwo: {positionalTwo}");
+    DeveloperConsole.Log($"switch: {@switch}");
+    DeveloperConsole.Log($"flag: {flag}");
+} 
+
+// ... is exactly equivalent to ... 
+
+[Command("test")]
+public static void VersionB (
+    [Switch('a')] string @switch,
+    string positionalOne,
+    [Switch('b')] bool flag,
+    string positionalTwo)
+{
+    DeveloperConsole.Log($"positionalOne: {positionalOne}");
+    DeveloperConsole.Log($"positionalTwo: {positionalTwo}");
+    DeveloperConsole.Log($"switch: {@switch}");
+    DeveloperConsole.Log($"flag: {flag}");
+}  
+```
+
+As stated, switch, flag, and positional parameters may also be intermixed when the command is invoked in the console, as shown in this sample output:
+
+```
+$ test foo bar -a baz -b
+positionalOne: foo
+positionalTwo: bar
+switch: baz
+flag: True
+
+$ test -a baz foo -b bar
+positionalOne: foo
+positionalTwo: bar
+switch: baz
+flag: True
+
+$ test -a baz -b foo bar
+positionalOne: foo
+positionalTwo: bar
+switch: baz
+flag: True
+```
+
+In instances where a positional parameter may be confused for a switch or flag parameter, and vice versa, this package follows the standard `getopt` practice of allowing double dashes (`--`) to be entered by themselves to the command line input. Any arguments appearing to the right of the `--` will be treated as positional parameters, even if they begin with a dash:
+
+```
+$ test -- -a baz
+positionalOne: -a
+positionalTwo: baz
+switch:
+flag: False
+
+$ test -a baz -b -- -f --notASwitch
+positionalOne: -f
+positionalTwo: notASwitch
+switch: baz
+flag: True
 ```
