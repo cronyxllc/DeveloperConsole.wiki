@@ -542,6 +542,7 @@ $ test
 value: 17
 </pre>
 <p>If <code>Default</code> is set to a value whose type is unassignable to <code>T</code>, such as setting <code>Default</code> to a <code>float</code> when <code>T</code> is an <code>int</code> or setting <code>Default</code> to <code>null</code> when <code>T</code> is a value type, such as <code>Vector3</code>, then the <code>Default</code> property will be ignored, and the value of <a href="https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/operators/default"><code>default(T)</code></a> will be used instead. The only exception to this rule is when <code>Default</code> is set to a string representation of an instance of type <code>T</code>, as described below.</p>
+<p>For parameters with numeric types, such as <code>float</code> or <code>int</code>, it is important to use the proper suffix for that type. For instance, it would not be valid to set <code>Default</code> to a value of <code>20</code> for a <code>float</code> parameter; <code>20f</code> (with the <code>f</code> suffix) must be used instead. For more information on numeric suffixes, see the sections on <a href="https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/integral-numeric-types#integer-literals">Integer literals</a> and <a href="https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/floating-point-numeric-types#real-literals">Real literals</a> in the C# docs.</p>
 </li>
 <li>
 <h4>A string representation of an instance of <code>T</code></h4>
@@ -571,6 +572,8 @@ $ test
 2
 3
 </pre>
-<p>Notice that when the <code>value</code> parameter is not specified, the value stored in <code>Default</code>, <code>"[1 2 3]"</code>, is parsed into an <code>IEnumerable&lt;int&gt;</code> and used instead.</p>
+<p>Notice that when the <code>value</code> parameter is not specified, the value stored in <code>Default</code>, <code>"[1 2 3]"</code>, is parsed into an <code>IEnumerable&lt;int&gt;</code> and used instead. The default parameter is parsed using the parser specified by <code>Parser</code> (see below), or the default parser for <code>T</code> if <code>Parser</code> is not specified.</p>
+<p>If the string representation of the default value contains malformed input, <a href="https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/operators/default"><code>default(T)</code></a> will be used instead. Additionally, if multiple string representations appear inside the value of <code>Default</code>, only the first one will be used, assuming it is valid. For example, if <code>Default</code> was set to <code>"[1 2 3] [4 5 6]"</code> for a parameter of type <code>IEnumerable&lt;int&gt;</code>, only the first value appearing within the string representation, <code>"[1 2 3]"</code>, will be parsed and actually used.</p>
+<p>String representations of default values are newly parsed each time a command is invoked. For this reason, data contained in default values can be modified inside the command's method body without fear that these modifications will persist between command invocations.</p>
 </li>
 </ul>
