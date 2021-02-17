@@ -529,9 +529,9 @@ using Cronyx.Console.Parsing;
 
 [Command("test")]
 public static void MyCommand(
-&nbsp;&nbsp;&nbsp;&nbsp;[Positional(Optional = True, Default = 17)] int value)
+&#9;[Positional(Optional = True, Default = 17)] int value)
 {
-&nbsp;&nbsp;&nbsp;&nbsp;DeveloperConsole.Log($"value: {value}");
+&#9;DeveloperConsole.Log($"value: {value}");
 }
 </pre>
 <p>This command might be called in the console like so:</p>
@@ -545,6 +545,32 @@ value: 17
 </li>
 <li>
 <h4>A string representation of an instance of <code>T</code></h4>
+<p>If <code>T</code> is not a <code>string</code> but <code>Default</code> is set to a <code>string</code> value, <code>Default</code> will be treated as a string representation of <code>T</code> and parsed as such. For instance, for a parameter whose type is <code>IEnumerable&lt;int&gt;</code>, <code>Default</code> might be set to <code>"[1 2 3]"</code>, as shown in the following example:</p>
+<pre lang="csharp">
+using Cronyx.Console.Commands;
+using Cronyx.Console.Parsing;
 
+[Command("test")]
+public static void MyCommand(
+&#9;[Positional(Optional = True, Default = "[1 2 3]")] IEnumerable<int> value)
+{
+&#9;foreach (var item in value)
+&#9;{
+&#9;DeveloperConsole.Log(item);
+&#9;}
+}
+</pre>
+<p>The <code>test</code> command would produce the following outputs for the following inputs:</p>
+<pre>
+$ test [6 7 8]
+6
+7
+8<br>
+$ test
+1
+2
+3
+</pre>
+<p>Notice that when the <code>value</code> parameter is not specified, the value stored in <code>Default</code>, <code>"[1 2 3]"</code>, is parsed into an <code>IEnumerable&lt;int&gt;</code> and used instead.</p>
 </li>
 </ul>
