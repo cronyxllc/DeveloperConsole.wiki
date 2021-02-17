@@ -83,6 +83,7 @@ The console will automatically generate usage and help information for your comm
 
 ```csharp
 using Cronyx.Console.Commands;
+using Cronyx.Console.Parsing;
 using UnityEngine;
 
 [Command("showcase", Description = "Showcases the flexibility of the command parser.")]
@@ -123,4 +124,12 @@ The rest of this section is devoted to explaining and documenting the automatic 
 
 ### Positional Parameters
 
-Positional parameters are command line parameters that are not preceded by a switch or flag, such as `-f` or `--switch`. They are identified based on their relative position to other command line parameters. By default, all parameters are considered positional unless they are marked with a `SwitchAttribute`. 
+Positional parameters are command line parameters that are not preceded by a switch or flag, such as `-f` or `--switch`. They are identified based on their relative position to one another in the input. By default, all parameters are considered positional unless they are marked with a `SwitchAttribute`. 
+
+The following example showcases a command with three positional arguments: a `Vector3`, a `string`, and a `float`:
+
+```csharp
+using Cronyx.Console.Commands;
+using UnityEngine;
+
+```
