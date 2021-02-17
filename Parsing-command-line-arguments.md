@@ -187,7 +187,7 @@ Format:
     f        float
 ```
 
-The `s` and `f` parameters are now surrounded by brackets to indicate that they are optional. Passing the `v` parameter by itself will set the `s` and `f` parameters to their default value (in this case, the value returned by `default(string)` and `default(float)`. See the [C# docs](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/operators/default) for more info on the return value of `default(T)`). Passing the `s` parameter, but not the `f` parameter, will set the `f` parameter to its default value. Consider the following outputs of this command for the following inputs:
+The `s` and `f` parameters are now surrounded by brackets in the command's usage information to indicate that they are optional. Passing the `v` parameter by itself will set the `s` and `f` parameters to their default value (in this case, the value returned by `default(string)` and `default(float)`. See the [C# docs](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/operators/default) for more info on the return value of `default(T)`). Passing the `s` parameter, but not the `f` parameter, will set the `f` parameter to its default value. Consider the following outputs of this command for the following inputs:
 
 ```
 $ test (1,2,3)
