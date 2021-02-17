@@ -180,6 +180,7 @@ Finally, each method parameter can be annotated with `PositionalAttribute` or `S
 
 ```csharp
 using Cronyx.Console.Commands;
+using Cronyx.Console.Parsing;
 using UnityEngine;
 
 [Command("showcase", Description = "Showcases the flexibility of the command parser.")]
