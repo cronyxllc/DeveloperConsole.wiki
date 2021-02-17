@@ -212,7 +212,7 @@ Note that in order to pass the final optional positional parameter (in this case
 
 Switch parameters are parameters that are not designated by their position, but instead by a short identifier that starts with dashes, such as `-f` or `--foo`. This identifier precedes the argument that the parameter parses. For instance, a switch for a `Vector3` parameter might look like this: `-v (1 2 3)`. A switch parameter may be identified either by a required one-letter short name, such as `-f` or `-g`, or an optional long name, such as `--foo` or `--my-parameter`. Short names are always preceded by a single dash, while long names are always preceded by two consecutive dashes. 
 
-To mark a parameter as a switch, prefix it with a `SwitchAttribute` and supply a short name for the parameter, like in the following example:
+To mark a parameter as a switch, prefix it with a `SwitchAttribute` and supply a short name for the parameter, like so:
 
 ```csharp
 using Cronyx.Console.Commands;
@@ -406,7 +406,7 @@ A flag parameter always denotes a `bool` value. As such, marking them as `Requir
 
 #### Treating `bool` as a switch parameter
 
-If you would like to treat a `bool` value as a switch parameter rather than a flag parameter (as it is by default), set the `SwitchAttribute.Flag` property to `false`, as shown in the following example:
+If you would like to treat a `bool` value as a switch parameter rather than a flag parameter (as it is by default), set the `SwitchAttribute.Flag` property to `false` like so:
 
 ```csharp
 using Cronyx.Console.Commands;
@@ -511,3 +511,40 @@ positionalTwo: notASwitch
 switch: baz
 flag: True
 ```
+
+### Adding Metadata to Parameters
+In addition to the `Required`, `Optional`, and `LongName` properties, various pieces of metadata can be supplied with the `PositionalAttribute` and `SwitchAttribute` in order to document and configure command parameters. These include default values, metasyntactic names, length restrictions, parameter descriptions, and so on. This section will describe each of these pieces of metadata and give an example of how to use them.
+
+#### Default values
+
+By default, optional parameters that are not specified will be to set to the value of [`default(T)`](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/operators/default), where `T` is the type of the parameter in question. This behavior may be overriden by setting the `Default` property of `PositionalAttribute` and `SwitchAttribute`. The value of `Default` is an `object`, and may be set either to a compile-time constant containing an instance of `T`, or a string representation of `T` that may parsed into an instance of `T`, as described below:
+
+<ul>
+<li>
+<h4>An instance of <code>T</code></h4>
+<p><code>Default</code> can be set to a compile-time constant containing an instance of type <code>T</code>. For instance, if <code>T</code> is a <code>float</code>, <code>Default</code> could be set to <code>5.5</code> or <code>-20</code>. If <code>T</code> is a <code>string</code>, <code>Default</code> could be set to <code>"foo"</code> or <code>"bar"</code>, and so on. For example, here's a method with one optional positional parameter whose type is <code>int</code> and whose default value is set to <code>17</code>:</p>
+<pre lang="csharp">
+using Cronyx.Console.Commands;
+using Cronyx.Console.Parsing;
+
+[Command("test")]
+public static void MyCommand(
+&nbsp;&nbsp;&nbsp;&nbsp;[Positional(Optional = True, Default = 17)] int value)
+{
+&nbsp;&nbsp;&nbsp;&nbsp;DeveloperConsole.Log($"value: {value}");
+}
+</pre>
+<p>This command might be called in the console like so:</p>
+<pre>
+$ test 50
+value: 50<br>
+$ test
+value: 17
+</pre>
+<p>If <code>Default</code> is set to a value whose type is unassignable to <code>T</code>, such as setting <code>Default</code> to a <code>float</code> when <code>T</code> is an <code>int</code> or setting <code>Default</code> to <code>null</code> when <code>T</code> is a value type, such as <code>Vector3</code>, then the <code>Default</code> property will be ignored, and the value of <a href="https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/operators/default"><code>default(T)</code></a> will be used instead. The only exception to this rule is when <code>Default</code> is set to a string representation of an instance of type <code>T</code>, as described below.</p>
+</li>
+<li>
+<h4>A string representation of an instance of <code>T</code></h4>
+
+</li>
+</ul>
