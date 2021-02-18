@@ -245,7 +245,7 @@ To use this approach, you must mark your class with a `CommandAttribute` (which 
 
 Member Name | Syntax | Description
 ------------|--------|--------------
-Help | <pre lang="csharp">public string Help { get; }</pre> | An optional piece of metadata that is written the console when the user types `help your-command`. Can be null or empty, in which case no help information is supplied with this command. For more information, see the section on [optional command metadata](#optional-command-metadata).
+Help | <pre lang="csharp">public string Help { get; }</pre> | An optional piece of metadata that is written to the console when the user types `help your-command`. Can be null or empty, in which case no help information is supplied with this command. For more information, see the section on [optional command metadata](#optional-command-metadata).
 Invoke | <pre lang="csharp">public void Invoke (string data);</pre> | A function that parses and processes this command using any input supplied by the user in the `data` argument. `data` contains the raw input (with leading and trailing whitespace removed) occuring after the command name when it was entered. The following examples illustrate the value passed to this command when it is entered for a command whose name is `command`: <ul><li>`$ command foobar` &rarr; `data="foobar"`</li><li>`$ "     command    " foobar` &rarr; `data="foobar"`</li><li><code>$ command&nbsp;&nbsp;&nbsp;&nbsp;foo&nbsp;&nbsp;&nbsp;bar&nbsp;&nbsp;&nbsp;&nbsp;</code> &rarr; <code>data="foo&nbsp;&nbsp;&nbsp;bar"</code></li><li>`$ command 'foo bar'` &rarr; `data="'foo bar'"`</li></ul>
 
 The type marked with `CommandAttribute` must meet the following criteria:
