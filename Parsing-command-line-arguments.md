@@ -63,7 +63,6 @@ IReadonlyList&lt;int&gt; splitPositions = DeveloperConsole.SplitPositions;
 //    ^   ^         ^             ^
 //    |   |         |             |
 //    3   7         17            31
-//
 </pre>
 
 ### Techniques for manual parsing
