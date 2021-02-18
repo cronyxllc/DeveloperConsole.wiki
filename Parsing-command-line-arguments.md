@@ -711,3 +711,11 @@ The following restrictions apply to the type that `Parser` is set to:
 * The type cannot represent an abstract `ParameterParser<T>`. That is, it must be concrete and instantiable.
 * The type must possess an explicit or implicit parameterless constructor, which may or may not be publicly accessible.
 * The parser specified by the type must produce a result (in its `ParameterParser<T>.TryParse(ArgumentInput, out T)` method) that exactly matches the parameter type that the attribute is applied to, or a subclass of that type. For instance, if this attribute is applied to a parameter whose type is `IEnumerable<string>`, the parser must produce an `IEnumerable<string>` object or a relevant subclass, such as `List<string>`.
+
+### Supported Parameter Types
+
+The automatic parameter parser supports a rich variety of parameter types by default, such as `int`, `string`, `Vector3`, `List<T>`, and many more. For a detailed list and description of supported parameters, see [this article.](supported-parameter-types).
+
+#### Extending supported parameter types
+
+It is possible to add support for any custom parameter type by extending the `ParameterParser<T>` class with a parser for your custom type, and registering this class to be used as a parser using `Parser.AddParser<T>`. Additionally, the `CompoundParser` class and its generic variants can be used to easily create a parser for simple data types. For more information, see the article on extending supported parameter types.
