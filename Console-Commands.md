@@ -345,7 +345,7 @@ passing the name of the command to this method. This method will throw an [`Inva
 
 ### Enumerating registered commands
 
-A collection of all commands currently registered to the console can be obtained using the `Commands` property of the `DeveloperConsole` API. This will return an `IEnumerable<CommandData>` instance. Each `CommandData` contains information about a command, such as its name and metadata, as well as the underlying `IConsoleCommand` that contains its implementation. A summary of the information contained in `CommandData` is given in the table below:
+A collection of all commands currently registered to the console can be obtained using the `DeveloperConsole.Commands` property of the `DeveloperConsole` API. This will return an `IEnumerable<CommandData>` instance. Each `CommandData` contains information about a command, such as its name and metadata, as well as the underlying `IConsoleCommand` that contains its implementation. A summary of the information contained in `CommandData` is given in the table below:
 
 Member Name | Description
 ------------|--------------
