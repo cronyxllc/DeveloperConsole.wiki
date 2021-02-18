@@ -41,7 +41,7 @@ This package comes with several built-in commands to make development easier. Bu
 #### help
 `$ help [command]`
 
-Invoke this command with no arguments to retrieve a list of all commands currently registered to the console. Alongside a each command's name is a short description of that command's function if a description has been supplied. For example, calling `help` might print the following readout:
+Invoke this command with no arguments to retrieve a list of all commands currently registered to the console. Alongside each command's name is a short description of that command's function if a description has been supplied. For example, calling `help` might print the following readout:
 
 ```
 ~ $ help
