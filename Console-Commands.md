@@ -323,7 +323,7 @@ DeveloperConsole.RegisterCommand ("my-command", (Vector3 vec, string param) => {
 
 which will register a command that automatically parses a `Vector3` and a `string` as required arguments.
 
-Take note when dynamically registering a command, as if you attempt to register a command with a name that is already taken, an [`InvalidOperationException`](https://docs.microsoft.com/en-us/dotnet/api/system.invalidoperationexception?view=net-5.0) will be thrown. If this is a possibility, take care to check if a command with that name already exists by calling `DeveloperConsole.CommandExits(string name)` before registering your command.
+Take note when dynamically registering a command, as if you attempt to register a command with a name that is already taken, an [`InvalidOperationException`](https://docs.microsoft.com/en-us/dotnet/api/system.invalidoperationexception?view=net-5.0) will be thrown. If this is a possibility, take care to check if a command with that name already exists by calling `DeveloperConsole.CommandExists(string name)` before registering your command.
 
 #### Dynamically register a command that parses arguments manually
 
