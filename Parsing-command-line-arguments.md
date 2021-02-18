@@ -506,7 +506,7 @@ flag: False
 
 $ test -a baz -b -- -f --notASwitch
 positionalOne: -f
-positionalTwo: notASwitch
+positionalTwo: --notASwitch
 switch: baz
 flag: True
 ```
