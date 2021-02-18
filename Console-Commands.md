@@ -280,7 +280,7 @@ In this case, your command will be instantiated as a component and attached to a
 The above design patterns should cover most, if not all, of your project's console-related needs. However, they do not allow you to register console commands dynamically at runtime; rather, they force you to mark methods or types statically with the `CommandAttribute`. To overcome this limitation, this package exposes several methods in the `DeveloperConsole` API that allow you to create and register console commands dynamically.
 
 ```csharp
-void DeveloperConsole.RegisterCommand(string name, Delegate command, string description = null
+void DeveloperConsole.RegisterCommand(string name, Delegate command, string description = null)
 ```
 
 This method allows you to register an arbitrary [`Delegate`](https://docs.microsoft.com/en-us/dotnet/api/system.delegate?view=net-5.0) for which the console will automatically parse parameters and generate help information. This method functions identically to the system described in the section [CommandAttribute applied to static methods](#CommandAttribute-applied-to-static-methods), but allows you to register instance commands as well as static commands and to do so dynamically. To use it, pass a function delegate with a command name and optional description, like so:
