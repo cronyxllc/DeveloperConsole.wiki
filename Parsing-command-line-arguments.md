@@ -513,7 +513,7 @@ flag: True
 ```
 
 ### Adding Metadata to Parameters
-In addition to the `Required`, `Optional`, and `LongName` properties, various pieces of metadata can be supplied with the `PositionalAttribute` and `SwitchAttribute` in order to document and configure command parameters. These include default values, metasyntactic names, length restrictions, parameter descriptions, and so on. This section will describe each of these pieces of metadata and give an example of how to use them.
+In addition to the `Required`, `Optional`, `LongName`, and `Flag` properties (described above), various pieces of metadata can be supplied with the `PositionalAttribute` and `SwitchAttribute` in order to document and configure command parameters. These include default values, metasyntactic names, length restrictions, parameter descriptions, and so on. This section will describe each of these pieces of metadata and give an example of how to use them.
 
 #### Default values
 
@@ -553,7 +553,7 @@ using Cronyx.Console.Parsing;
 
 [Command("test")]
 public static void MyCommand(
-&#9;[Positional(Optional = True, Default = "[1 2 3]")] IEnumerable<int> value)
+&#9;[Positional(Optional = True, Default = "[1 2 3]")] IEnumerable&lt;int&gt; value)
 {
 &#9;foreach (var item in value)
 &#9;{
@@ -572,8 +572,134 @@ $ test
 2
 3
 </pre>
-<p>Notice that when the <code>value</code> parameter is not specified, the value stored in <code>Default</code>, <code>"[1 2 3]"</code>, is parsed into an <code>IEnumerable&lt;int&gt;</code> and used instead. The default parameter is parsed using the parser specified by <code>Parser</code> (see below), or the default parser for <code>T</code> if <code>Parser</code> is not specified.</p>
+<p>Notice that when the <code>value</code> parameter is not specified, the value stored in <code>Default</code>, <code>"[1 2 3]"</code>, is parsed into an <code>IEnumerable&lt;int&gt;</code> and used instead. The default parameter is parsed using the parser specified by <code>Parser</code> (<a href="#Setting-a-custom-parameter-parser">see below</a>), or the default parser for <code>T</code> if <code>Parser</code> is not specified.</p>
 <p>If the string representation of the default value contains malformed input, <a href="https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/operators/default"><code>default(T)</code></a> will be used instead. Additionally, if multiple string representations appear inside the value of <code>Default</code>, only the first one will be used, assuming it is valid. For example, if <code>Default</code> was set to <code>"[1 2 3] [4 5 6]"</code> for a parameter of type <code>IEnumerable&lt;int&gt;</code>, only the first value appearing within the string representation, <code>"[1 2 3]"</code>, will be parsed and actually used.</p>
 <p>String representations of default values are newly parsed each time a command is invoked. For this reason, data contained in default values can be modified inside the command's method body without fear that these modifications will persist between command invocations.</p>
 </li>
 </ul>
+
+#### Metavariable names
+
+By default, the console will use the parameter's name that appears in the method signature when generating help and usage information. For instance, the following command:
+
+```csharp
+using Cronyx.Console.Commands;
+
+[Command("test")]
+public static void MyCommand(
+    string positional,
+    [Switch('o')] string optional)
+{
+    // Command implementation
+}
+```
+
+will generate the following help text:
+
+```
+$ help test
+usage: test positional [-o optional]
+Format:
+    positional, optional       string
+```
+
+Notice how the metavariable names used in the help text, `positional` and `optional`, match the names of the parameters in the method signature. These names can be changed (without changing the parameter name) by setting the `Meta` property of `PositionalAttribute` or `SwitchAttribute` to a short string containing the new name:
+
+```csharp
+using Cronyx.Console.Commands;
+using Cronyx.Console.Parsing;
+
+[Command("test")]
+public static void MyCommand(
+    [Positional(Meta = "FOO")] string positional,
+    [Switch('o', Meta = "BAR")] string optional)
+{
+    // Command implementation
+}
+```
+
+Querying the usage information for this command prints the following:
+
+```
+$ help test
+usage: test FOO [-o BAR]
+Format:
+    FOO, BAR        string
+```
+
+`FOO` and `BAR` are now used instead of `positional` and `optional`, respectively. 
+
+Note that when setting metavariable names, the value of the `Meta` property may not contain any whitespace. For instance, `FOO BAR` would be an invalid metavariable name. 
+
+#### Parameter descriptions
+
+To provide better documentation for your commands, you can supply a description for each parameter using the `Description` property of `PositionalAttribute` and `SwitchAttribute`. These descriptions will be shown when help information is requested for your command. For example:
+
+```csharp
+using Cronyx.Console.Commands;
+using Cronyx.Console.Parsing;
+
+[Command("test")]
+public static void MyCommand(
+    [Positional(Description = "A positional parameter")] string positional,
+    [Switch('o', Description = "An optional switch parameter")] string optional)
+{
+    // Command implementation
+}
+```
+
+will print the following help information:
+
+```
+$ help test
+usage: test positional [-o optional]
+Format:
+    positional, optional        string
+
+Mandatory Parameters:
+    positional                  A positional parameter
+
+Optional Parameters:
+    -o                          An optional switch parameter
+```
+
+Notice how the parameter descriptions for the `positional` and `optional` parameters appear beneath any usage/format information. Parameter descriptions for mandatory parameters, such as required positionals and non-optional switches, will appear under the `Mandatory Parameters` heading, while descriptions for optional parameters, such as non-required positionals, optional switches, and flags, will appear under the `Optional Parameters` heading.
+
+#### Length Restrictions
+
+For parameters whose type is or derives from `IEnumerable<T>`, such as `List<T>` or `Dictionary<TKey, TValue>`, a length restriction can be applied to that parameter using the `Min` and `Max` properties of `PositionalAttribute` and `SwitchAttribute`. These properties will require a collection to have at least `Min` number of elements and at most `Max` number of elements. If `Min` or `Max` are not set, those restrictions will not be enforced. For instance, setting `Min` but not `Max` will require the inputted collection to have at least `Min` number of elements, but will not set a limit to the maximum number of elements it can contain. Consider the following command:
+
+```csharp
+using Cronyx.Console.Commands;
+using Cronyx.Console.Parsing;
+
+[Command("test")]
+public static void MyCommand(
+    [Positional(Min = 2)] IEnumerable<string> strings,
+    [Positional(Min = 3, Max = 5)] List<int> ints,
+    [Positional(Max = 5)] Dictionary<string, string> dict)
+{
+    // Command implementation
+}
+```
+
+`strings` must contain at least two elements, `ints` may contain between three and five elements, and `dict` may contain up to five key-value pairs. This information will also be displayed in the generated help text for this command:
+
+```
+$ help test
+usage: test strings ints dict
+Format:
+    strings        IEnumerable<string>                [foo bar ...]
+    ints           List<int>                          [foo bar ...]
+    dict           Dictionary<string, string>         {key: value ...}
+
+Mandatory Parameters:
+    strings        Must have at least 2 elements
+    ints           May have between 3 and 5 elements
+    dict           Can have at most 5 elements
+```
+
+If `Min` and `Max` are set for a parameter whose type is not or does not derive from `IEnumerable<T>`, they will be ignored. 
+
+#### Setting a custom parameter parser
+
