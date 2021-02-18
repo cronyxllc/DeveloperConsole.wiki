@@ -703,3 +703,12 @@ If `Min` and `Max` are set for a parameter whose type is not or does not derive 
 
 #### Setting a custom parameter parser
 
+By default, the parser will use the default `ParameterParser` object to parse the given parameter. To specify that a parameter should be parsed using a custom `ParameterParser`, set the `Parser` property of `PositionalAttribute` or `SwitchAttribute` to the type of that parser. For instance, `[Positional(Parser = typeof(Cronyx.Console.Parsing.Parsers.StringParser))]` When the parameter is parsed from the command line, that parser will be instantiated and used to try to parse a value from the input. 
+
+The following restrictions apply to the type that `Parser` is set to:
+* The type may not be null.
+* The type must be a subclass of `ParameterParser<T>`.
+* The type cannot be an open generic type. For instance, `typeof(IEnumerableParser<string>)` would be a valid parser type, but `typeof(IEnumerableParser<>)` wouldn't.
+* The type cannot represent an abstract `ParameterParser<T>`. That is, it must be concrete and instantiable.
+* The type must possess an explicit or implicit parameterless constructor, which may or may not be publicly accessible.
+* The parser specified by the type must produce a result (in its `ParameterParser<T>.TryParse(ArgumentInput, out T)` method) that exactly matches the parameter type that the attribute is applied to, or a subclass of that type. For instance, if this attribute is applied to a parameter whose type is `IEnumerable<string>`, the parser must produce an `IEnumerable<string>` object or a relevant subclass, such as `List<string>`.
