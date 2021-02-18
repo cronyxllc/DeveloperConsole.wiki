@@ -176,7 +176,7 @@ public static void CreateCubes((Vector3 position, float scale)[] positionAndScal
 
 To create three different cubes, all with different positions and scales, one could enter `$ create-cubes [((0 0 0) 0.5), ((1 2 -3) 1), ((-5 10 6) 2)]` to the console.
 
-Finally, each method parameter can be annotated with `PositionalAttribute` or `SwitchAttribute` to create optional and switch parameters, and to provide detailed metadata about each parameter type. This each console command to be highly configurable in a manner similar to GNU's `getopt` function. The following sample showcases some of these features:
+Finally, each method parameter can be annotated with `PositionalAttribute` or `SwitchAttribute` to create optional and switch parameters, and to provide detailed metadata about each parameter type. This allows each console command to be highly configurable in a manner similar to GNU's `getopt` function. The following sample showcases some of these features:
 
 ```csharp
 using Cronyx.Console.Commands;
