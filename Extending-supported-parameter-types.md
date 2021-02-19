@@ -193,3 +193,11 @@ Debug.Log(input[0]); // Logs 'b'
 Debug.Log(input.Match("foo")); // Logs 'False'
 ```
 
+There are few things to keep in mind when implementing parsing logic in the `TryParse` method:
+
+<ul>
+<li>
+<h4>Special characters</h4>
+<p>Your parser should avoid claiming special characters unless you know for certain that these characters are part of your argument. A special character is any kind of grouping symbol or separator, such as parenthesis (<code>()</code>), brackets (<code>[]</code>), braces (<code>{}</code>), colons (<code>:</code>), or commas (<code>,</code>). A set of all special characters can be obtained through <code>Parser.SpecialChars</code> and a character is special if <code>Parser.IsSpecial(char c)</code> returns true.</p>
+</li>
+</ul>
