@@ -2,7 +2,7 @@
 
 ### Overview
 
-While the DeveloperConsole supports a wide variety of parameter types as part of its built-in command line parser, you may at some point desire to add support for a custom parameter type. Adding support for a custom parameter type is a simple two-step process:
+While the DeveloperConsole supports a wide variety of parameter types as part of its built-in command line parser, you may at some point desire to add support for a custom parameter type. This is a simple two-step process:
 
 1. Create a class that implements `ParameterParser<T>` (or one of its subclasses, such as `CompoundParser` or `AliasParser`) which will handle parsing and returning an instance of your custom type.
 2. Register an instance of your `ParameterParser<T>` implementation with the `Parser` class by calling `Parser.AddParser<T>(ParameterParser<T> parser)`, or alternatively `Parser.BindGenericParser(Type genericTypeDefinition, Type parserType)` for parsers that return a result that has generic type arguments.
