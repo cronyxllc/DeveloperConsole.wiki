@@ -75,7 +75,7 @@ public class MyDataParser : CompoundParser<float, string, bool, MyData> {
 
 The parameter types that the compound parser will parse are specified in its type definition, with the type that it will return coming last (i.e. `CompoundParser<float, string, bool, MyData>`) and the `GetResult` override actually converts these types (i.e. `float`, `string`, `bool`) into the result type (i.e. `MyData`). 
 
-The `CompoundParser` allows some flexibility in its syntax. By default, `CompoundParser` will use parenthesis and brackets as grouping symbols, and elements may be optionally separated by commas (duplicate or leading and trailing commas are not allowed). These grouping symbols and separators can be changes to any other characters:
+The `CompoundParser` allows some flexibility in its syntax. By default, `CompoundParser` will use parenthesis and brackets as grouping symbols, and elements may be optionally separated by commas (duplicate or leading and trailing commas are not allowed). These grouping symbols and separators can be changed to any other characters:
 
 ```csharp
 public class MyDataParser : CompoundParser<float, string, bool, MyData> {
