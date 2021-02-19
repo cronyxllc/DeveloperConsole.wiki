@@ -143,5 +143,53 @@ Notice how the `ArrayParser<T>` converts one parsed value—`IEnumerable<T>`—i
 
 #### Creating a covariant parser
 
-`CovariantParser<TBase,TAlias>` is a special kind of `AliasParser<TBase,TAlias>` for cases where `TBase` is a subclass of `TAlias`. Use it for when you desire a parser for a parameter of type `TAlias` that implements or extends `TBase`. For instance, consider the source code `IListParser`, which produces an `IList<T>` object from a `List<T>` for which a parser already exists:
+`CovariantParser<TBase,TAlias>` is a special kind of `AliasParser<TBase,TAlias>` for cases where `TBase` is a subclass of `TAlias`. For instance, consider the source code for `IListParser`, which produces an `IList<T>` object from a `List<T>` for which a parser already exists. Because a parser for `List<T>` already exists (and because `List<T>` implements `IList<T>`), a parser for an `IList<T>` can be created by using the result of the parser for `List<T>`:
+
+```csharp
+public class IListParser<T> : CovariantParser<List<T>, IList<T>> 
+{
+    public override string GetTypeName() => $"IList<{Parser.GetTypeName<T>()}>";
+}
+```
+
+#### Implementing a custom parser
+
+You can implement a parser from scratch by extending `ParameterParser<T>` and overriding the abstract `TryParse` method:
+
+```csharp
+public abstract bool TryParse (ArgumentInput input, out T result);
+```
+
+`TryParse` takes an `ArgumentInput` object which wraps the raw string input from the command line, and returns a `bool` indicating whether or not the parser was able to recover a value from the input. `TryParse` stores the parsed result into the `result` parameter. If `TryParse` returns `false`, the user entered malformed input and the value of `result` is ignored; if `TryParse` returns `true`, parsing succeeded and `result` contains the parsed input of type `T`.
+
+`ArgumentInput` contains methods to help parse the command line input. Parsers parse from left to right and claim characters as they go by calling `ArgumentInput.Claim(int count)`, which removes `count` characters from the beginning of the input. Once a character is claimed, it can no longer be used by any other parser. The number of characters remaining in the input can be found with `ArgumentInput.Length`, and a character at an arbitrary position in the input can be retrieved using `ArgumentInput[int index]`. For example:
+
+```csharp
+using Cronyx.Console.Parsing;
+using UnityEngine;
+
+ArgumentInput input = new ArgumentInput ("Hello world!");
+
+Debug.Log(input[0]); // Logs 'H'
+Debug.Log(input.Length); // Logs '12'
+
+input.Claim(6); // Claims "Hello " from the beginning of the input
+Debug.Log(input[0]); // Logs 'w'
+Debug.Log(input.Length); // Logs '6'
+```
+Additionally, all whitespace characters can be trimmed from the beginning of the input using `ArgumentInput.TrimWhitespace`, and `ArgumentInput.Match` can be used to check if a specified token exists at the beginning of the input:
+
+```csharp
+ArgumentInput input = new ArgumentInput("     foo    bar");
+
+input.TrimWhitespace(); // Trim whitespace at the beginning of the input
+
+Debug.Log(input[0]); // Logs 'f'
+Debug.Log(input.Match("foo")); // Logs 'True'
+
+input.TrimWhitespace(); // Trim whitespace between "foo" and "bar"
+
+Debug.Log(input[0]); // Logs 'b'
+Debug.Log(input.Match("foo")); // Logs 'False'
+```
 
