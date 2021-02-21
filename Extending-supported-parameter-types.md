@@ -198,6 +198,14 @@ There are few things to keep in mind when implementing parsing logic in the `Try
 <ul>
 <li>
 <h4>Special characters</h4>
-<p>Your parser should avoid claiming special characters unless you know for certain that these characters are part of your argument. A special character is any kind of grouping symbol or separator, such as parenthesis (<code>()</code>), brackets (<code>[]</code>), braces (<code>{}</code>), colons (<code>:</code>), or commas (<code>,</code>). A set of all special characters can be obtained through <code>Parser.SpecialChars</code> and a character is special if <code>Parser.IsSpecial(char c)</code> returns true.</p>
+<p>Your parser should avoid claiming special characters unless you know for certain that these characters are part of your argument. A special character is any kind of grouping symbol or separator, such as parenthesis (<code>()</code>), brackets (<code>[]</code>), braces (<code>{}</code>), colons (<code>:</code>), or commas (<code>,</code>). A set of all special characters can be obtained through <code>Parser.SpecialChars</code> and a character is special if <code>Parser.IsSpecial(char c)</code> returns true.</p> 
+<p>Due to the simple nature of the recursing parser of the `DeveloperConsole`, parsers should avoid claiming these characters, as they may be part of an enclosing nested type, such as an array or list. For instance, the string parser will only claim special characters when they are surrounded by grouping characters, like shown below:</p>
+
+<ul>
+<h4>StringParser</h4>
+<li><p><code>foo)</code>&rarr;<code>foo</code></p><i>The parser cannot know whether the final <code>)</code> symbol forms a part of the grouping symbols of an enclosing type, such as an array, list, or tuple, and so it is not claimed.</i></li>
+<li><p><code>"foo)"</code>&rarr;<code>foo)</code></p><i>Because the <code>)</code> is surrounded by quotes, the string parser knows it can be claimed, and produces a string containing <code>foo)</code>.</i></li>
+</ul>
+
 </li>
 </ul>
