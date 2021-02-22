@@ -4,14 +4,14 @@
 
 While the DeveloperConsole supports a wide variety of parameter types as part of its built-in command line parser, you may at some point desire to add support for a custom parameter type. This is a simple two-step process:
 
-1. Create a class that implements `ParameterParser<T>` (or one of its subclasses, such as `CompoundParser` or `AliasParser`) which will handle parsing and returning an instance of your custom type.
+1. Create a class that extends `ParameterParser<T>` (or one of its subclasses, such as `CompoundParser` or `AliasParser`) which will handle parsing and returning an instance of your custom type.
 2. Register an instance of your `ParameterParser<T>` implementation with the `Parser` class by calling `Parser.AddParser<T>(ParameterParser<T> parser)`, or alternatively `Parser.BindGenericParser(Type genericTypeDefinition, Type parserType)` for parsers that return a result that has generic type arguments.
 
 The rest of this article will explain this process in detail.
 
-### Implementing `ParameterParser<T>`
+### Extending `ParameterParser<T>`
 
-To create a parser for a given type, you implement the abstract `ParameterParser<T>` class or one of its subtypes, such as `CompoundParser` or `AliasParser`. `T` is a type argument which represents the type of the object that your parser will produce. For instance, a parser which parses and returns a `string` might look like this:
+To create a parser for a given type, you extend the abstract `ParameterParser<T>` class or one of its subtypes, such as `CompoundParser` or `AliasParser`. `T` is a type argument which represents the type of the object that your parser will produce. For instance, a parser which parses and returns a `string` might look like this:
 
 ```csharp
 public class StringParser : ParameterParser<string>
@@ -197,9 +197,27 @@ There are few things to keep in mind when implementing parsing logic in the `Try
 
 <ul>
 <li>
+<h4>Parsers can invoke other parsers</h4>
+<p>Parsers are able to invoke other parsers, allowing for one parser to use the implementation of another or allowing you to create nested parsers. To obtain a reference to another parser, instantiate that parser directly and then use it, e.g.:</p>
+
+```csharp
+StringParser parser = new StringParser();
+
+// ...
+
+if (parser.TryParse(input, out string value))
+{
+    // Use the value
+}
+```
+
+<p>However, it is often more desirable to get the default parser for a certain type automatically using <code>Parser.GetParser&lt;T&gt;()</code>(especially when the desired type is unknown). It is best to call <code>Parser.GetParser&lt;T&gt;()</code> as late as possible (ideally in the <code>TryParse</code> method itself) to ensure that a parser for that type exists and has been registered by the time a command that uses that parameter type is called.</p>
+</li>
+
+<li>
 <h4>Special characters</h4>
 <p>Your parser should avoid claiming special characters unless you know for certain that these characters are part of your argument. A special character is any kind of grouping symbol or separator, such as parenthesis (<code>()</code>), brackets (<code>[]</code>), braces (<code>{}</code>), colons (<code>:</code>), or commas (<code>,</code>). A set of all special characters can be obtained through <code>Parser.SpecialChars</code> and a character is special if <code>Parser.IsSpecial(char c)</code> returns true.</p> 
-<p>Due to the simple nature of the recursing parser of the `DeveloperConsole`, parsers should avoid claiming these characters, as they may be part of an enclosing nested type, such as an array or list. For instance, the string parser will only claim special characters when they are surrounded by grouping characters, like shown below:</p>
+<p>Due to the simple nature of the argument parser, parsers should avoid claiming these characters, as they may be part of an enclosing nested type, such as an array or list. For instance, the string parser will only claim special characters when they are surrounded by grouping characters, like shown below:</p>
 
 <ul>
 <h4>StringParser</h4>
@@ -207,5 +225,94 @@ There are few things to keep in mind when implementing parsing logic in the `Try
 <li><p><code>"foo)"</code>&rarr;<code>foo)</code></p><i>Because the <code>)</code> is surrounded by quotes, the string parser knows it can be claimed, and produces a string containing <code>foo)</code>.</i></li>
 </ul>
 
+<p>To signal to other parsers that a character should be considered special, use <code>Parser.AddSpecialChar(char c)</code>, passing the character that should be considered special. A good place to do this is inside the constructor of your <code>ParameterParser&lt;T&gt;</code> class.
+</li>
+
+<li>
+<h4>Assume that the first character is not whitespace</h4>
+<p>Across all the default parsers, it is assumed that by the time the <code>TryParse</code> method is called, <code>input.Length</code> is greater than zero and that <code>input[0]</code> is not a whitespace character. In other words, it is assumed that <code>input</code> (1) contains at least one character and that (2) this character is not a whitespace character. You should check that these conditions are true before performing your parsing. If they are not, return <code>false</code>. Consider the following method stub for the <code>CharParser</code>, which checks that these conditions are true before parsing:</p>
+<pre lang="csharp">
+public override bool TryParse(ArgumentInput input, out char result)
+{
+    result = '\0';
+    if (input.Length == 0 || char.IsWhiteSpace(input[0])) return false; // Unexpected EOL or whitespace
+    // Rest of parsing logic...
+}
+</pre>
+<p>This also entails that when calling the parser of one type from within the parser of another, one should take care to ensure that the inner parser's <code>TryParse</code> is not called when <code>input[0]</code> is a whitespace character. Calling <code>input.TrimWhitespace()</code> can remove all leading whitespace for this purpose.</p>
+</li>
+
+<li>
+<h4>Allow whitespace flexibility where possible</h4>
+<p>Where possible, multiple occurrences of whitespace characters should be treated as if just one whitespace character was entered, and in some cases, whitespace may be entirely disregarded. For instance, all of the following <code>List&lt;int&gt;</code> representations are equivalent, even though they may differ in how many whitespace characters they contain:</p>
+<ul>
+<li><code>[1,2,3]</code></li>
+<li><code>[1,&nbsp;&nbsp;&nbsp;2,&nbsp;&nbsp;&nbsp;3&nbsp;&nbsp;&nbsp;]</code></li>
+<li><code>[&nbsp;&nbsp;1&nbsp;&nbsp;,&nbsp;&nbsp;2&nbsp;&nbsp;,&nbsp;&nbsp;3&nbsp;&nbsp;]</code></li>
+</ul>
 </li>
 </ul>
+
+For a reference on how you might implement custom parsing logic for your own type, see the source code for the built-in parser types [here](https://github.com/cronyxllc/DeveloperConsole/tree/main/console/Packages/com.cronyx.console/Runtime/Scripts/Parsing/Parsers). The [`StringParser`](https://github.com/cronyxllc/DeveloperConsole/blob/main/console/Packages/com.cronyx.console/Runtime/Scripts/Parsing/Parsers/StringParser.cs) class may serve as a good starting point to get the hang of implementing your own parser.
+
+### Registering and using your parser
+
+Once you have created and implemented your own custom parser using one of the above methods, you must register it with the `Parser` class in order for it be used as the default parser for that type. These registration methods should be called as early as possible—ideally during your project's main initialization code—to prevent a `ParserNotFoundException` from being called.
+
+If you instead want to use your parser situationally, rather than as a default parser for all parameters of its type, you can mark an attribute to be parsed with your parser type using the [`Parser` property of the `PositionalAttribute` and `SwitchAttribute`](https://github.com/cronyxllc/DeveloperConsole/wiki/Parsing-command-line-arguments#setting-a-custom-parameter-parser).
+
+#### The `AddParser` method
+
+A default parser for a (non-generic) parser can be specified by calling the `Parser.AddParser<T>(ParameterParser<T> parser)` generic method with an instance of your parser (for information on specifying a default parser for types with generic type parameters, see [below](#The-BindGenericParser-method)). For instance, say that you have created the following parser for a `MyData` struct:
+
+```csharp
+using Cronyx.Console.Parsing;
+
+public struct MyData
+{
+    // Your data
+}
+
+public class MyDataParser : ParameterParser<MyData>
+{
+    // Parser implementation
+}
+```
+
+You can register your parser by passing an instance of the `MyDataParser` class to the `AddParser` method, like so:
+
+```csharp
+Parser.AddParser(new MyDataParser());
+```
+
+and the type that this parser parses (i.e. `MyData`) will be inferred from generic type inference.
+
+#### The `BindGenericParser` method
+
+For a parser containing generic parameters, such as `IEnumerableParser<T>`, it would certainly be exhausting to call `AddParser` for each possible generic type instantiation:
+
+```csharp
+using Cronyx.Console.Parsing;
+
+Parser.AddParser(new IEnumerableParser<int>());
+Parser.AddParser(new IEnumerableParser<char>());
+Parser.AddParser(new IEnumerableParser<float>());
+Parser.AddParser(new IEnumerableParser<string>());
+
+// ...
+// Exhausting work isn't it?
+```
+
+Instead, use `Parser.BindGenericParser`, specifying first the generic type definition of the type to be parsed and secondly the type definition of the parser to parse that type:
+
+```csharp
+Parser.BindGenericParser(typeof(IEnumerable<>), typeof(IEnumerableParser<>));
+```
+
+In addition to saving yourself the labor of many `AddParser` calls, this approach can created parsers for nested types (such as `IEnumerable<IEnumerable<int>>`) on-the-fly, and will only instantiate generic parsers as they are needed (why create an `IEnumerableParser<string>` or a `IEnumerableParser<int>` when only a `IEnumerableParser<float>` is needed?).
+
+Please keep the following points in mind when calling `BindGenericParser`:
+* Both the `genericTypeDefinition` and `parserType` parameters must be generic type definitions, such that [`Type.IsGenericTypeDefinition`](https://docs.microsoft.com/en-us/dotnet/api/system.type.isgenerictypedefinition?view=net-5.0#System_Type_IsGenericTypeDefinition) returns true.
+* The number of generic type arguments in the `genericTypeDefinition` parameter must match the number of generic type arguments in `parserType`.
+* The type specified by the `parserType` parameter must have a parameterless constructor, which may or may not be publicly accessible.
+* The type specified by the `parserType` parameter must be a concrete, non-abstract class. That is, it must be instantiable.
