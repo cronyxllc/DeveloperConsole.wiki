@@ -1,7 +1,7 @@
 ### DeveloperConsole Wiki
 * [Home](.)
 * [Getting Started](Getting-Started)
-    * [Installation using OpenUPM](Installation-using-OpenUPM)
+    * [Installing via OpenUPM](Installing-via-OpenUPM)
 * [Console Settings](Console-Settings)
 * [Console Commands](Console-Commands)
     * [Built-in commands](Console-Commands#built-in-commands)
