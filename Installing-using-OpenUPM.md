@@ -1,0 +1,7 @@
+<img src="docs/images/OpenUPM_logo.PNG" align="right" alt="OpenUPM Logo"/>
+
+This package is hosted on OpenUPM, a unified package registry that extends the functionality of the existing Unity Package Manager. You can easily download and install the DeveloperConsole into your project using the OpenUPM command line interface!
+
+### Prerequisites
+
+1. 
