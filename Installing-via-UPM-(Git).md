@@ -1,6 +1,6 @@
-<img src="https://github.com/cronyxllc/DeveloperConsole/blob/main/docs/images/Git_logo.PNG" align="right" alt="Git Logo" height="80px"/>
+<img src="https://github.com/cronyxllc/DeveloperConsole/blob/main/docs/images/Git_logo.PNG" align="right" alt="Git Logo" height="150px"/>
 
-<div>
+<div align="justify">
 <p>
 Using the <a href="https://docs.unity3d.com/Manual/upm-ui.html">Unity Package Manager</a>, packages can be installed using the package's git URL. There are (currently) a few downsides to using this approach:
 </p>
