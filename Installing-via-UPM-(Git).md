@@ -70,6 +70,12 @@ For a list of all version numbers, see [the list of Git tags for this repository
 
 ## Updating
 
+### Using Package Manager Window
+
+Open the Package Manager Window (<kbd>Window > Package Manager</kbd>) and follow the same [installation instructions](#installation) using the Package Manager for a new version's GIT url.
+
+### Using `manifest.json`
+
 To update the package when using git URLs, first open your project's `manifest.json` file located at `[UNITY PROJECT DIR]/Packages/manifest.json`. Update the version number of the package to one of the URLs specified in the [Installation](#installation) section above, and finally remove the package lock inside `manifest.json` to force Unity to re-download the package:
 
 ```diff
