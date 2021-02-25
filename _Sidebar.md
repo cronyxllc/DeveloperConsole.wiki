@@ -2,6 +2,7 @@
 * [Home](.)
 * [Getting Started](Getting-Started)
     * [Installing via OpenUPM](Installing-via-OpenUPM)
+    * [Installing via UPM (Git)](https://github.com/cronyxllc/DeveloperConsole/wiki/Installing-via-UPM-(Git))
 * [Console Settings](Console-Settings)
 * [Console Commands](Console-Commands)
     * [Built-in commands](Console-Commands#built-in-commands)
