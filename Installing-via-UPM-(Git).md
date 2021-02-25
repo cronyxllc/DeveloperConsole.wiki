@@ -72,7 +72,7 @@ For a list of all version numbers, see [the list of Git tags for this repository
 
 ### Using Package Manager Window
 
-Open the Package Manager Window (<kbd>Window > Package Manager</kbd>) and follow the same [installation instructions](#installation) using the Package Manager for a new version's GIT url.
+Open the Package Manager Window (<kbd>Window > Package Manager</kbd>) and follow the same [installation instructions](#installation) using the Package Manager for a new version's git URL.
 
 ### Using `manifest.json`
 
