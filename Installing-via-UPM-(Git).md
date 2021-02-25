@@ -48,6 +48,8 @@ Open your project's `manifest.json` file. This should be located at `[UNITY PROJ
 {
     "dependencies": {
         "com.cronyx.console": "https://github.com/cronyxllc/DeveloperConsole.git#upm"
+
+        // ... other packages ...
     }
 }
 ```
@@ -58,8 +60,32 @@ This will install the latest released version of the package. To use a different
 {
     "dependencies": {
         "com.cronyx.console": "https://github.com/cronyxllc/DeveloperConsole.git#v1.0.0"
+
+        // ... other packages ...
     }
 }
 ```
 
 For a list of all version numbers, see [the list of Git tags for this repository](https://github.com/cronyxllc/DeveloperConsole/tags).
+
+## Updating
+
+To update the package when using git URLs, first open your project's `manifest.json` file located at `[UNITY PROJECT DIR]/Packages/manifest.json`. Update the version number of the package to one of the URLs specified in the [Installation](#installation) section above, and finally remove the package lock inside `manifest.json` to force Unity to re-download the package:
+
+```diff
+@@ Packages/manifest.json @@
+{
+    "dependencies": {
+-        "com.cronyx.console": "https://github.com/cronyxllc/DeveloperConsole.git#v1.0.0",
++        "com.cronyx.console": "https://github.com/cronyxllc/DeveloperConsole.git#v1.1.0",
+
+         // ... other packages ...
+    },
+    "lock": {
+-        "com.cronyx.console": {
+-            "revision": "v1.0.0",
+-            "hash": "d276148f4003d2e816c1ad6c40f67f611de7f0e3"
+-        }
+    }
+}
+```
