@@ -1,4 +1,4 @@
-<img src="https://github.com/cronyxllc/DeveloperConsole/blob/main/docs/images/Git_logo.PNG" align="right" alt="Git Logo" height="200px"/>
+<img src="https://github.com/cronyxllc/DeveloperConsole/blob/main/docs/images/Git_logo.PNG" align="right" alt="Git Logo" height="80px"/>
 
 <div align="justify">
 <p>
