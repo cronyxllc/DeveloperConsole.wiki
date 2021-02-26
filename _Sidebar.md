@@ -6,6 +6,7 @@
     * [Installing via UPM (Tarball)](https://github.com/cronyxllc/DeveloperConsole/wiki/Installing-via-UPM-(Tarball))
     * [Installing via UPM (Git)](https://github.com/cronyxllc/DeveloperConsole/wiki/Installing-via-UPM-(Git))
 * [Console Settings](Console-Settings)
+* [Writing output to the console](Writing-output-to-the-console)
 * [Console Commands](Console-Commands)
     * [Built-in commands](Console-Commands#built-in-commands)
     * [Creating custom commands](Console-Commands#creating-custom-commands)
