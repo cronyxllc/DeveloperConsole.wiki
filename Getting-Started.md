@@ -2,6 +2,15 @@
 
 ### Installation
 
+There are several ways to install this package:
+
+* [Using a `.unitypackage` installer (experimental)](https://github.com/cronyxllc/DeveloperConsole/wiki/Installing-via-PackageInstaller)
+* [Using OpenUPM](https://github.com/cronyxllc/DeveloperConsole/wiki/Installing-via-OpenUPM)
+* [Using the Unity Package Manager and a downloaded tarball](https://github.com/cronyxllc/DeveloperConsole/wiki/Installing-via-UPM-(Tarball))
+* [Using the Unity Package Manager and git](https://github.com/cronyxllc/DeveloperConsole/wiki/Installing-via-UPM-(Git))
+
+You can refer back to these pages for instructions on how to update the package to a new version, as well.
+
 ### Using the console
 
 By default, you can open the in-game console by pressing the backquote key (`` ` ``) (or tilde, `~`, on QWERTY keyboards). This will open the console UI and allow you to start entering commands. For your first command, try printing the working directory:
