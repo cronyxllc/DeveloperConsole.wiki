@@ -32,3 +32,10 @@ DeveloperConsole.LogFormat("{0} {1}!", "Hello", "World");
 
 ## Custom Output
 
+Virtually any user-created output, such as an image, video, or color picker, can be logged to the console by creating a custom `ConsoleEntry` class for that ouptut. `ConsoleEntry` is an abstract [`MonoBehaviour`](https://docs.unity3d.com/ScriptReference/MonoBehaviour.html) that defines an arbitrary entry to the console. 
+
+Creating your own `ConsoleEntry` and logging it to the console is a three-step process:
+
+1. Create a class extending `ConsoleEntry` that optionally overrides one or more of the virtual methods described below.
+2. Create a prefab whose root `GameObject` has your `ConsoleEntry` component attached.
+3. Pass this prefab to 
