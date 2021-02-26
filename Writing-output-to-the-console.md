@@ -38,4 +38,14 @@ Creating your own `ConsoleEntry` and logging it to the console is a three-step p
 
 1. Create a class extending `ConsoleEntry` that optionally overrides one or more of the virtual methods described below.
 2. Create a prefab whose root `GameObject` has your `ConsoleEntry` component attached.
-3. Pass this prefab to 
+3. Pass this prefab to `DeveloperConsole.AppendEntry` to instantiate it and return an instance of your `ConsoleEntry` component.
+
+The rest of this article will demonstrate this procedure by creating a `ConsoleEntry` that takes and logs a screenshot to the console.
+
+### Extending `ConsoleEntry`
+
+In order to create a `ConsoleEntry` that logs a screenshot to the console, we will override several of the virtual methods provided by `ConsoleEntry` to take and display a screenshot. Refer to the following source code:
+
+```csharp
+
+```
