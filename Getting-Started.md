@@ -28,7 +28,7 @@ C:\Users\MyUser\AppData\LocalLow\DefaultCompany\DeveloperConsole
 ~ $ █
 ```
 
-See? Entering commands is easy. For a list of all commands that can be called, enter `$ help`.
+Just like in a Bash console, past inputs can be cycled through using the up and down arrow keys. For a list of all commands that can be called, enter `$ help`.
 
 ### Customizing the console
 
