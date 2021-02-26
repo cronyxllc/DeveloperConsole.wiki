@@ -15,7 +15,7 @@ Nonetheless, this approach is provided for convenience sake. If you decide to in
 
 ## Prerequisites
 
-1. Unity `2019.3` or greater.
+1. Unity `2020.2` or greater.
 2. <img src="https://github.com/cronyxllc/DeveloperConsole/blob/main/docs/images/Git_logo_64.PNG" height=16px/> Git. To download git, see [this page](https://git-scm.com/downloads).
 
 ## Installation
