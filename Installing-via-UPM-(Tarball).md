@@ -5,7 +5,7 @@ In addition to the other options provided, the [Unity Package Manager](https://d
 
 ## Prerequisites
 
-1. Unity `2018.1` or greater.
+1. Unity `2020.2` or greater.
 
 ## Installation/Updating
 
