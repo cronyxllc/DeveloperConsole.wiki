@@ -2,12 +2,19 @@
 
 ### Installation
 
-There are several ways to install this package:
+Before you install, make sure you have:
+
+1. Unity `2020.2` or greater!
+2. TextMeshPro version `3.0.1` or greater! This should already ship with Unity `2020.2+`.
+
+Then, follow one of the guides below to install the DeveloperConsole:
 
 * [Using a `.unitypackage` installer (experimental)](https://github.com/cronyxllc/DeveloperConsole/wiki/Installing-via-PackageInstaller)
 * [Using OpenUPM](https://github.com/cronyxllc/DeveloperConsole/wiki/Installing-via-OpenUPM)
 * [Using the Unity Package Manager and a downloaded tarball](https://github.com/cronyxllc/DeveloperConsole/wiki/Installing-via-UPM-(Tarball))
 * [Using the Unity Package Manager and git](https://github.com/cronyxllc/DeveloperConsole/wiki/Installing-via-UPM-(Git))
+
+After installing, make sure to import the TextMeshPro Essential Resources by going to <kbd>Window > TextMeshPro > Import TMP Essential Resources</kbd> if you haven't already done so!
 
 You can refer back to these pages for instructions on how to update the package to a new version, as well.
 
@@ -17,7 +24,7 @@ By default, you can open the in-game console by pressing the backquote key (`` `
 
 ```
 ~ $ pwd
-C:\Users\MyUser\Jacob\AppData\LocalLow\DefaultCompany\DeveloperConsole
+C:\Users\MyUser\AppData\LocalLow\DefaultCompany\DeveloperConsole
 ~ $ █
 ```
 
