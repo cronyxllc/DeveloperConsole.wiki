@@ -2,10 +2,10 @@
 
 ### Installation
 
-Before you install, make sure you have:
+Before you install, make sure your project has:
 
 1. Unity `2020.2` or greater!
-2. TextMeshPro version `3.0.1` or greater! This should already ship with Unity `2020.2+`.
+2. TextMeshPro package version `3.0.1` or greater! This should already ship with Unity `2020.2+`.
 
 Then, follow one of the guides below to install the DeveloperConsole:
 
