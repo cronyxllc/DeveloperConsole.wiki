@@ -2,7 +2,7 @@ Using Needle-Tools' Package Installer, the DeveloperConsole can be quickly and e
 
 ## Prerequisites
 
-1. Unity `2020.2`
+1. Unity `2020.2` or greater.
 
 ## Installation
 
