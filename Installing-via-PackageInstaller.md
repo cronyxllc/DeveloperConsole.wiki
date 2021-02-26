@@ -1,4 +1,4 @@
-Using Needle-Tools' Package Installer, the DeveloperConsole can be quickly and easily added to your project by importing a `.unitypackage` file that automatically updates your package registries to contain the console package.
+Using Needle-Tools' Package Installer, the DeveloperConsole can be quickly and easily added to your project by importing a `.unitypackage` file that automatically updates your package registries.
 
 ## Installation
 
