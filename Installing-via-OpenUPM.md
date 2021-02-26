@@ -4,7 +4,7 @@
 
 ## Prerequisites
 
-1. Unity `2018.1` or greater.
+1. Unity `2020.2` or greater.
 2. <img src="https://github.com/cronyxllc/DeveloperConsole/blob/main/docs/images/OpenUPM_logo_64.PNG" height="16px"/> [OpenUPM-CLI](https://github.com/openupm/openupm-cli#openupm-cli)
 
 ## Installation
