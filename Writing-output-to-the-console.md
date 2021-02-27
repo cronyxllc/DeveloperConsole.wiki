@@ -47,5 +47,7 @@ The rest of this article will demonstrate this procedure by creating a `ConsoleE
 In order to create a `ConsoleEntry` that logs a screenshot to the console, we will override several of the virtual methods provided by `ConsoleEntry` to take and display a screenshot. Refer to the following source code:
 
 ```csharp
-
+public class ScreenshotEntry : ConsoleEntry {
+    
+}
 ```
