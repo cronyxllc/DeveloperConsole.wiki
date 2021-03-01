@@ -105,8 +105,10 @@ Next, we must create a prefab that will house the above `ScreenshotEntry` compon
 3. The prefab's root `GameObject` **should** have a [`ContentSizeFitter`](https://docs.unity3d.com/2020.1/Documentation/Manual/script-ContentSizeFitter.html) component attached so that your entry only uses as much space as it needs.
 4. The prefab's root `RectTransform` **should** have an x-pivot equal to zero (so that it is left-justified inside the console).
 
-For our `ScreenshotEntry` component, we will use the following hierarchy. `ScreenshotEntry` is the root `GameObject` for our console entry:
+For our `ScreenshotEntry` component, we will use the following hierarchy. `ScreenshotEntry` is the root `GameObject` for our console entry, `RawImage` will hold our screenshot image, and finally `Caption` will hold a TextMeshPro text component that displays a caption beneath the image.
 
 <p align="center"><img src="https://github.com/cronyxllc/DeveloperConsole/blob/main/docs/images/ConsoleEntry/Hierarchy.PNG"/></p>
 
-Let's start by designing the root `GameObject`:
+Let's start designing the Prefab:
+
+<p align="center"><img src="https://github.com/cronyxllc/DeveloperConsole/blob/main/docs/images/ConsoleEntry/Root.PNG" width=800px/></p>
