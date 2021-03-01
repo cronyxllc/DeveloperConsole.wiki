@@ -125,7 +125,7 @@ The white rectangle represents where the screenshot will appear, and the text be
 
 Finally, we will save the prefab to our resources folder so we can easily access it at runtime in our code:
 
-<p align="center"><img src="https://github.com/cronyxllc/DeveloperConsole/blob/main/docs/images/ConsoleEntry/Project.PNG" width=400px/></p>
+<p align="center"><img src="https://raw.githubusercontent.com/cronyxllc/DeveloperConsole/main/docs/images/ConsoleEntry/Project.PNG" width=400px/></p>
 
 ### Creating and using your console entry
 
@@ -137,7 +137,7 @@ public static T DeveloperConsole.AppendEntry<T>(GameObject prefab) where T : Con
 
 The `AppendEntry` function will instantiate your prefab, add it to the UI, and return an instance of your `ConsoleEntry` implementation, `T`. 
 
-In the case of our screenshot entry, we will write a console command using the `IConsoleCommand` pattern ([see here for more information](Console-Commands#commandattribute-applied-to-iconsolecommand-instances)) that waits until the end of the frame to fetch a screenshot before displaying it:
+In the case of our screenshot entry, we will write a console command using the `IConsoleCommand` pattern ([see here for more information](Console-Commands#commandattribute-applied-to-iconsolecommand-instances)) that waits until the end of the frame to fetch a screenshot and displays it:
 
 ```csharp
 [Command("screenshot")]
@@ -153,7 +153,7 @@ public class ScreenshotCommand : MonoBehaviour, IConsoleCommand
         mCoroutine = StartCoroutine(ShowScreenshot());
     }
 
-    // An coroutine that will take and show the screenshot
+    // A coroutine that will take and show the screenshot
     private IEnumerator ShowScreenshot()
     {
         yield return new WaitForEndOfFrame();
@@ -179,3 +179,5 @@ Notice how we created an entry using `DeveloperConsole.AppendEntry`, and passed 
 We are now able to call the `screenshot` command to take and display a screenshot, like so:
 
 <p align="center"><img src="https://github.com/cronyxllc/DeveloperConsole/blob/main/docs/images/ConsoleEntry/ScreenshotConsole.PNG"/></p>
+
+A similar process can be followed to add any other custom content to the console.
