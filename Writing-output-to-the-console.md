@@ -112,3 +112,19 @@ For our `ScreenshotEntry` component, we will use the following hierarchy. `Scree
 Let's start designing the Prefab:
 
 <p align="center"><img src="https://github.com/cronyxllc/DeveloperConsole/blob/main/docs/images/ConsoleEntry/Root.PNG" width=800px/></p>
+
+<p align="center"><img src="https://github.com/cronyxllc/DeveloperConsole/blob/main/docs/images/ConsoleEntry/RawImage.PNG" width=800px/></p>
+
+<p align="center"><img src="https://github.com/cronyxllc/DeveloperConsole/blob/main/docs/images/ConsoleEntry/Caption.PNG" width=800px/></p>
+
+In the editor, the finished prefab looks like this:
+
+<p align="center"><img src="https://github.com/cronyxllc/DeveloperConsole/blob/main/docs/images/ConsoleEntry/Screenshot.PNG"/></p>
+
+The white rectangle represents where the screenshot will appear, and the text beneath it holds the caption.
+
+Finally, we will save the prefab to our resources folder so we can easily access it at runtime in our code:
+
+<p align="center"><img src="https://github.com/cronyxllc/DeveloperConsole/blob/main/docs/images/ConsoleEntry/Project.PNG"/></p>
+
+### Creating and using your console entry
