@@ -47,7 +47,62 @@ The rest of this article will demonstrate this procedure by creating a `ConsoleE
 In order to create a `ConsoleEntry` that logs a screenshot to the console, we will override several of the virtual methods provided by `ConsoleEntry` to take and display a screenshot. Refer to the following source code:
 
 ```csharp
-public class ScreenshotEntry : ConsoleEntry {
+public class ScreenshotEntry : ConsoleEntry
+{
+    [SerializeField]
+    private RawImage Image; // A raw image that will store the screenshot texture
     
+    [SerializeField]
+    private TextMeshProUGUI Caption; // A text component that will show a caption for the screenshot
+
+    private Texture2D mTexture; // A texture object to store the screenshot data (so we can delete it later)
+
+    // Use the Configure method to update this component so that it conforms to the console's visual settings,
+    // such as the font, font color, or font size
+    public override void Configure(ViewSettings settings)
+    {
+        Caption.font = settings.Font;
+        Caption.fontSize = settings.FontSize;
+        Caption.color = settings.FontColor;
+
+        // Make caption's height equal to the font height
+        Caption.rectTransform.sizeDelta = new Vector2(Caption.rectTransform.sizeDelta.x, settings.FontSize);
+    }
+
+    // Use the OnCreated method to handle any initialization code.
+    // This method is guaranteed to be called after Configure.
+    public override void OnCreated()
+    {
+    }
+
+    // OnRemoved is called just before this component is destroyed.
+    // Use it to perform any cleanup, release any resources, etc.
+    public override void OnRemoved()
+    {
+        // Destroy the texture object to free up memory
+        if (mTexture != null) Destroy(mTexture);
+    }
+
+    public void SetData (Texture2D texture, string caption)
+    {
+        mTexture = texture;
+        Image.texture = mTexture;
+        Caption.text = caption;
+    }
 }
 ```
+
+Notice that in the `Configure` method, we use the passed `ViewSettings` object to adjust our console entries appearance so that it conforms to that of the console. `ViewSettings` contains data about the default console font, font size, font color, etc. `OnCreated` can be used for any initialization code, and similarly, `OnRemoved` can be used for any destruction code.
+
+We do not take the screenshot directly inside this `ConsoleEntry` (for instance, inside its `OnCreated` method) as this would cause the console entry itself to appear in the screenshot. Rather, we let the creator of this console entry set the screenshot manually using the `SetData` method.
+
+### Creating a console entry prefab
+
+Next, we must create a prefab that will house the above `ScreenshotEntry` component. There are a few stipulations/recommendations concerning the prefab that is used for console entries:
+
+1. The prefab's root `GameObject` **must** have your `ConsoleEntry` implementation attached as a component.
+2. The prefab's root `GameObject` **must** have a [`RectTransform`](https://docs.unity3d.com/ScriptReference/RectTransform.html) (so that it can be used inside the UI).
+3. The prefab's root `GameObject` **should** have a [`ContentSizeFitter`](https://docs.unity3d.com/2020.1/Documentation/Manual/script-ContentSizeFitter.html) component attached so that your entry only uses as much space as it needs.
+4. The prefab's root `RectTransform` **should** have an x-pivot equal to zero (so that it is left-justified inside the console).
+
+For our `ScreenshotEntry` component, let's start by designing the root prefab `GameObject`:
