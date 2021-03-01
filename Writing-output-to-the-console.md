@@ -105,4 +105,6 @@ Next, we must create a prefab that will house the above `ScreenshotEntry` compon
 3. The prefab's root `GameObject` **should** have a [`ContentSizeFitter`](https://docs.unity3d.com/2020.1/Documentation/Manual/script-ContentSizeFitter.html) component attached so that your entry only uses as much space as it needs.
 4. The prefab's root `RectTransform` **should** have an x-pivot equal to zero (so that it is left-justified inside the console).
 
-For our `ScreenshotEntry` component, let's start by designing the root prefab `GameObject`:
+For our `ScreenshotEntry` component, we will use the following hierarchy. `ScreenshotEntry` is the root `GameObject` for our console entry:
+
+
