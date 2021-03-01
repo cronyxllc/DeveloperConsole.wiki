@@ -107,4 +107,6 @@ Next, we must create a prefab that will house the above `ScreenshotEntry` compon
 
 For our `ScreenshotEntry` component, we will use the following hierarchy. `ScreenshotEntry` is the root `GameObject` for our console entry:
 
+<p align="center"><img src="https://github.com/cronyxllc/DeveloperConsole/blob/main/docs/images/ConsoleEntry/Hierarchy.PNG"/></p>
 
+Let's start by designing the root `GameObject`:
