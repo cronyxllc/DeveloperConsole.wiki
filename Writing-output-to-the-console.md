@@ -125,6 +125,57 @@ The white rectangle represents where the screenshot will appear, and the text be
 
 Finally, we will save the prefab to our resources folder so we can easily access it at runtime in our code:
 
-<p align="center"><img src="https://github.com/cronyxllc/DeveloperConsole/blob/main/docs/images/ConsoleEntry/Project.PNG"/></p>
+<p align="center"><img src="https://github.com/cronyxllc/DeveloperConsole/blob/main/docs/images/ConsoleEntry/Project.PNG" width=400px/></p>
 
 ### Creating and using your console entry
+
+To create and use your console entry, call the following function:
+
+```csharp
+public static T DeveloperConsole.AppendEntry<T>(GameObject prefab) where T : ConsoleEntry;
+```
+
+The `AppendEntry` function will instantiate your prefab, add it to the UI, and return an instance of your `ConsoleEntry` implementation, `T`. 
+
+In the case of our screenshot entry, we will write a console command using the `IConsoleCommand` pattern ([see here for more information](Console-Commands#commandattribute-applied-to-iconsolecommand-instances)) that waits until the end of the frame to fetch a screenshot before displaying it:
+
+```csharp
+[Command("screenshot")]
+public class ScreenshotCommand : MonoBehaviour, IConsoleCommand
+{
+    public string Help => "Takes and displays a screenshot";
+
+    private Coroutine mCoroutine;
+
+    public void Invoke(string data)
+    {
+        if (mCoroutine != null) StopCoroutine(mCoroutine);
+        mCoroutine = StartCoroutine(ShowScreenshot());
+    }
+
+    // An coroutine that will take and show the screenshot
+    private IEnumerator ShowScreenshot()
+    {
+        yield return new WaitForEndOfFrame();
+
+        // Take a screenshot (in the form of a Texture2D)
+        Texture2D texture = new Texture2D(Screen.width, Screen.height, TextureFormat.RGB24, false);
+        texture.ReadPixels(new Rect(0, 0, Screen.width, Screen.height), 0, 0);
+        texture.Apply();
+
+        // Get a caption for the image containing the date
+        var now = DateTime.Now;
+        string caption = $"Taken on {now.ToString("dddd, dd MMMM yyyy")} at {now.ToString("HH:mm:ss")}";
+
+        // Create ScreenShot entry
+        var entry = DeveloperConsole.AppendEntry<ScreenshotEntry>(Resources.Load<GameObject>("ScreenshotEntry"));
+        entry.SetData(texture, caption);
+    }
+}
+``` 
+
+Notice how we created an entry using `DeveloperConsole.AppendEntry`, and passed a prefab loaded from resources using [`Resources.Load`](https://docs.unity3d.com/ScriptReference/Resources.Load.html).
+
+We are now able to call the `screenshot` command to take and display a screenshot, like so:
+
+<p align="center"><img src="https://github.com/cronyxllc/DeveloperConsole/blob/main/docs/images/ConsoleEntry/ScreenshotConsole.PNG"/></p>
