@@ -2,7 +2,7 @@
 
 Welcome to the DeveloperConsole wiki! Feel free to browse around to learn more about any of the topics listed below:
 
-#### Getting started and installation 
+#### Installation and getting started
 
 * [Getting Started](Getting-Started)
     * [Installing via OpenUPM (Installer)](Installing-via-PackageInstaller)
