@@ -9,7 +9,7 @@ While the DeveloperConsole is not a command line parsing library, per se, it doe
 Parsing arguments manually from the raw input passed to the console provides the greatest flexibility when creating your own commands, but will typically take more work than having the console do it for you using the automatic parser. To parse arguments arguments manually, you must either:
 
 * Create a class that implements `IConsoleCommand`, mark it with the `CommandAttribute`, and perform manual parsing in the `IConsoleCommand.Invoke` method using the supplied `data` string, as described in [this article](Console-Commands#commandattribute-applied-to-iconsolecommand-instances).
-* Register a delegate or lambda expression to parse the command line input using `DeveloperConsole.RegisterCommand(string, Action<string>, string, string)` and perform manual parsing in the passed `Action<string>`, as described [here](Console-Commands#dynamically-register-a-command-that-parses-arguments-manually).
+* Register a delegate or lambda expression to parse the command line input using `DeveloperConsole.RegisterCommandManual(string, Action<string>, string, string)` and perform manual parsing in the passed `Action<string>`, as described [here](Console-Commands#dynamically-register-a-command-that-parses-arguments-manually).
 
 Either of the two methods will achieve the same result. Both involve passing the raw input to a method (either `IConsoleCommand.Invoke` or an `Action<string>`) to be parsed. The string that is passed to these methods corresponds to the raw input that appears after the command name, with leading and trailing whitespace removed. For example, the console would generate the following raw input strings for a command with name `command`:
 
