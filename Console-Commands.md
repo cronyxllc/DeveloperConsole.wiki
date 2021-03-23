@@ -328,7 +328,7 @@ Take note when dynamically registering a command, as if you attempt to register 
 #### Dynamically register a command that parses arguments manually
 
 ```csharp
-void DeveloperConsole.RegisterCommand(string name, Action<string> parseCommand, string description = null, string help = null)
+void DeveloperConsole.RegisterCommandManual(string name, Action<string> parseCommand, string description = null, string help = null)
 ```
 
 To dynamically register a delegate or lambda expression for a command that will parse arguments manually, use the above method from the `DeveloperConsole` API. `parseCommand` is an [`Action<string>`](https://docs.microsoft.com/en-us/dotnet/api/system.action-1?view=net-5.0) that will parse the command and execute any additional code in the exact same fashion as the `IConsoleCommand.Invoke(string data)` method described [here](#CommandAttribute-applied-to-IConsoleCommand-instances). `description` and `help` are optional arguments that can be used to supply metadata to the command (see the section on [optional command metadata](#optional-command-metadata)).
